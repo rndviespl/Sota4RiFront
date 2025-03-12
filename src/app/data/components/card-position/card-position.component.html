@@ -1,1 +1,8 @@
-<p>card-position works!</p>
+<div class="position-card" (click)="onSelectPosition()">
+    <div class="position-header">
+      <h3>{{ positionInfo.name || "N/A" }}</h3>
+    </div>
+<br>
+    <p>Salary: {{ positionInfo.salaryPerMonth || "N/A" }}</p>
+  </div>
+  

@@ -3,6 +3,7 @@
         <header>
             <button iconStart="@tui.home" tuiAsideItem type="button" (click)="handleToggle()" class="custom-toggle-button">
                 <span tuiFade *ngIf="!isSidebarCollapsed">Navigation</span>
+                <span tuiFade *ngIf="!isSidebarCollapsed" iconStart="@tui.home"></span>
             </button>
         </header>
 
@@ -23,7 +24,7 @@
             <button tuiAsideItem tuiChevron type="button" (click)="toggleMenu('positionAtWork')" class="custom-aside-button">
                 PositionAtWork
                 <ng-template>
-                    <button tuiAsideItem type="button" class="custom-aside-button">Get All Positions</button>
+                    <button tuiAsideItem type="button" routerLink="/PositionAtWork" class="custom-aside-button">Get All Positions</button>
                     <button tuiAsideItem type="button" class="custom-aside-button">Get Position by ID</button>
                     <button tuiAsideItem type="button" class="custom-aside-button">Create Position</button>
                     <button tuiAsideItem type="button" class="custom-aside-button">Update Position</button>
@@ -36,7 +37,7 @@
             <button tuiAsideItem tuiChevron type="button" (click)="toggleMenu('typePosition')" class="custom-aside-button">
                 TypePosition
                 <ng-template>
-                    <button tuiAsideItem type="button" class="custom-aside-button">Get All Type Positions</button>
+                    <button tuiAsideItem type="button" routerLink="/TypePosition" class="custom-aside-button">Get All Type Positions</button>
                     <button tuiAsideItem type="button" class="custom-aside-button">Get Type Position by ID</button>
                     <button tuiAsideItem type="button" class="custom-aside-button">Create Type Position</button>
                     <button tuiAsideItem type="button" class="custom-aside-button">Update Type Position</button>
@@ -49,7 +50,7 @@
             <button tuiAsideItem tuiChevron type="button" (click)="toggleMenu('workShift')" class="custom-aside-button">
                 WorkShift
                 <ng-template>
-                    <button tuiAsideItem type="button" class="custom-aside-button">Get All Work Shifts</button>
+                    <button tuiAsideItem type="button" routerLink="/WorkShift" class="custom-aside-button">Get All Work Shifts</button>
                     <button tuiAsideItem type="button" class="custom-aside-button">Get Work Shift by ID</button>
                     <button tuiAsideItem type="button" class="custom-aside-button">Create Work Shift</button>
                     <button tuiAsideItem type="button" class="custom-aside-button">Update Work Shift</button>
@@ -62,7 +63,7 @@
             <button tuiAsideItem tuiChevron type="button" (click)="toggleMenu('worker')" class="custom-aside-button">
                 Worker
                 <ng-template>
-                    <button tuiAsideItem type="button" class="custom-aside-button">Get All Workers</button>
+                    <button tuiAsideItem type="button" routerLink="/Worker" class="custom-aside-button">Get All Workers</button>
                     <button tuiAsideItem type="button" class="custom-aside-button">Get Worker by ID</button>
                     <button tuiAsideItem type="button" class="custom-aside-button">Create Worker</button>
                     <button tuiAsideItem type="button" class="custom-aside-button">Update Worker</button>

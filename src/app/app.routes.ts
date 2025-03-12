@@ -1,6 +1,10 @@
 import { Routes } from '@angular/router';
 import { NavigationComponent } from './data/components/navigation/navigation.component';
 import { PageOfficeComponent } from './data/pages/page-office/page-office.component';
+import { PagePositionComponent } from './data/pages/page-position/page-position.component';
+import { PageWorkerComponent } from './data/pages/page-worker/page-worker.component';
+import { PageWorkShiftComponent } from './data/pages/page-work-shift/page-work-shift.component';
+import { PageTypePositionComponent } from './data/pages/page-type-position/page-type-position.component';
 
 export const routes: Routes = [
     {
@@ -12,5 +16,25 @@ export const routes: Routes = [
         path: 'Office',
         component: PageOfficeComponent,
         title: 'Офисы'
-    }
+    },
+    {
+        path: 'PositionAtWork',
+        component: PagePositionComponent,
+        title:'Должности'
+    },
+    {
+        path: 'TypePosition',
+        component: PageTypePositionComponent,
+        title:'Должности'
+    },
+    {
+        path: 'WorkShift',
+        component: PageWorkShiftComponent,
+        title:'Должности'
+    },
+    {
+        path: 'Worker',
+        component: PageWorkerComponent,
+        title:'Должности'
+    },
 ];

@@ -20,10 +20,6 @@
     position: relative;
 }
 
-.layout-container.aside-collapsed .full-height-aside {
-    width: 60px; /* Width of the collapsed sidebar */
-}
-
 .toggle-button {
     position: absolute;
     top: 10px;
@@ -93,9 +89,7 @@
     left: 0; /* Зафиксировать слева */
 }
 
-.layout-container.aside-collapsed .full-height-aside {
-    width: 60px; /* Ширина коллапсированного сайдбара */
-}
+
 
 .custom-portal {
     margin-left: 250px; /* Учитываем ширину сайдбара */
@@ -132,28 +126,7 @@
 .layout-container.aside-collapsed .custom-toggle-button {
     display: block; /* Показать только кнопку с иконкой */
 }
-.full-height-aside {
-    width: 250px;
-    height: 100%;
-    overflow-y: auto;
-    color: #ffffff; /* Убедитесь, что текст светлый */
-    font-size: 1.1rem;
-    background-color: #000000; /* Темный фон */
-    transition: width 0.3s;
-    position: fixed; /* Зафиксировать сверху */
-    top: 0; /* Зафиксировать слева */
-    left: 0; /* Зафиксировать слева */
-}
 
-.layout-container.aside-collapsed .full-height-aside {
-    width: 60px; /* Ширина коллапсированного сайдбара */
-}
 
-.layout-container.aside-collapsed .custom-aside-group,
-.layout-container.aside-collapsed .custom-aside-button {
-    display: none; /* Скрыть элементы при коллапсе */
-}
 
-.layout-container.aside-collapsed .custom-toggle-button {
-    display: block; /* Показать только кнопку с иконкой */
-}
+
