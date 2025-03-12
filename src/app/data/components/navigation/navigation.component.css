@@ -1,0 +1,159 @@
+.layout-container {
+    display: flex;
+    height: 100vh;
+    transition: margin-left 0.3s;
+    color: #ffffff; /* Убедитесь, что текст светлый */
+}
+
+.layout-container.aside-collapsed {
+    margin-left: 60px; /* Width of the collapsed sidebar */
+}
+
+.full-height-aside {
+    width: 250px;
+    height: 100%;
+    overflow-y: auto;
+    color: #ffffff; /* Убедитесь, что текст светлый */
+    font-size: 1.1rem;
+    background-color: #000000; /* Темный фон */
+    transition: width 0.3s;
+    position: relative;
+}
+
+.layout-container.aside-collapsed .full-height-aside {
+    width: 60px; /* Width of the collapsed sidebar */
+}
+
+.toggle-button {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background-color: #333333; /* Темный фон для кнопки */
+    color: #ffffff; /* Светлый текст для кнопки */
+    border: none;
+    cursor: pointer;
+    z-index: 1000;
+}
+
+/* Стили для TUI компонентов с кастомными классами */
+.custom-aside-group {
+    color: #ffffff; /* Убедитесь, что текст светлый */
+}
+
+.custom-aside-button {
+    color: #ffffff; /* Светлый текст для кнопок */
+    background-color: transparent; /* Прозрачный фон по умолчанию */
+    border: none; /* Убираем границы */
+    padding: 10px; /* Добавляем отступы */
+    text-align: left; /* Выравнивание текста */
+    width: 100%; /* Ширина кнопки на всю ширину */
+}
+
+.custom-aside-button:hover {
+    background-color: #444444; /* Темный фон при наведении */
+    color: #ffffff; /* Светлый текст при наведении */
+}
+
+/* Дополнительные стили для заголовков и других элементов */
+.custom-toggle-button {
+    color: #ffffff; /* Светлый текст для кнопки навигации */
+}
+
+.custom-portal {
+    padding: 20px; /* Отступы для контента */
+    overflow-y: auto; /* Прокрутка по вертикали */
+    transition: margin-left 0.3s;
+    width: calc(100% - 250px); /* Adjust width based on sidebar width */
+}
+
+.layout-container.aside-collapsed .custom-portal {
+    width: calc(100% - 60px); /* Adjust width based on collapsed sidebar width */
+}
+.layout-container {
+    display: flex;
+    height: 100vh;
+    transition: margin-left 0.3s;
+    color: #ffffff; /* Убедитесь, что текст светлый */
+}
+
+.layout-container.aside-collapsed {
+    margin-left: 60px; /* Ширина коллапсированного сайдбара */
+}
+
+.full-height-aside {
+    width: 250px;
+    height: 100%;
+    overflow-y: auto;
+    color: #ffffff; /* Убедитесь, что текст светлый */
+    font-size: 1.1rem;
+    background-color: #000000; /* Темный фон */
+    transition: width 0.3s;
+    position: fixed; /* Изменено на fixed */
+    top: 0; /* Зафиксировать сверху */
+    left: 0; /* Зафиксировать слева */
+}
+
+.layout-container.aside-collapsed .full-height-aside {
+    width: 60px; /* Ширина коллапсированного сайдбара */
+}
+
+.custom-portal {
+    margin-left: 250px; /* Учитываем ширину сайдбара */
+    transition: margin-left 0.3s;
+    width: calc(100% - 250px); /* Ширина контента */
+}
+
+.layout-container.aside-collapsed .custom-portal {
+    margin-left: 60px; /* Учитываем ширину коллапсированного сайдбара */
+    width: calc(100% - 60px); /* Ширина контента при коллапсе */
+}
+.full-height-aside {
+    width: 250px;
+    height: 100%;
+    overflow-y: auto;
+    color: #ffffff; /* Убедитесь, что текст светлый */
+    font-size: 1.1rem;
+    background-color: #000000; /* Темный фон */
+    transition: width 0.3s;
+    position: fixed; /* Зафиксировать сверху */
+    top: 0; /* Зафиксировать слева */
+    left: 0; /* Зафиксировать слева */
+}
+
+.layout-container.aside-collapsed .full-height-aside {
+    width: 60px; /* Ширина коллапсированного сайдбара */
+}
+
+.layout-container.aside-collapsed .custom-aside-group,
+.layout-container.aside-collapsed .custom-aside-button {
+    display: none; /* Скрыть элементы при коллапсе */
+}
+
+.layout-container.aside-collapsed .custom-toggle-button {
+    display: block; /* Показать только кнопку с иконкой */
+}
+.full-height-aside {
+    width: 250px;
+    height: 100%;
+    overflow-y: auto;
+    color: #ffffff; /* Убедитесь, что текст светлый */
+    font-size: 1.1rem;
+    background-color: #000000; /* Темный фон */
+    transition: width 0.3s;
+    position: fixed; /* Зафиксировать сверху */
+    top: 0; /* Зафиксировать слева */
+    left: 0; /* Зафиксировать слева */
+}
+
+.layout-container.aside-collapsed .full-height-aside {
+    width: 60px; /* Ширина коллапсированного сайдбара */
+}
+
+.layout-container.aside-collapsed .custom-aside-group,
+.layout-container.aside-collapsed .custom-aside-button {
+    display: none; /* Скрыть элементы при коллапсе */
+}
+
+.layout-container.aside-collapsed .custom-toggle-button {
+    display: block; /* Показать только кнопку с иконкой */
+}

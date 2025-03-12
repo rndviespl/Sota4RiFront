@@ -1,5 +1,5 @@
-import { IOffice } from "./ioffice";
-import { IPositionAtWork } from "./iposition-at-work";
+import { IOffice } from "./office";
+import { IPositionAtWork } from "./position-at-work";
 
 export interface IWorker {
     workerId: number;

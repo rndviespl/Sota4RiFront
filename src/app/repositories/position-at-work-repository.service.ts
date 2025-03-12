@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { PositionAtWorkService } from '../services/position-at-work.service';
-import { IPositionAtWork } from '../interfaces/iposition-at-work';
+import { IPositionAtWork } from '../interfaces/position-at-work';
 
 @Injectable({
   providedIn: 'root',

@@ -1,4 +1,4 @@
-import { IPositionAtWork } from "./iposition-at-work";
+import { IPositionAtWork } from "./position-at-work";
 
 export interface ITypePosition {
     typeId: number;

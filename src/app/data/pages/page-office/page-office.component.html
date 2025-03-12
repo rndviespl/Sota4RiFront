@@ -1,0 +1,17 @@
+<div class="layout-container" [ngClass]="{'aside-collapsed': isSidebarCollapsed}">
+    <app-navigation (toggleSidebar)="toggleSidebar()"></app-navigation>
+    <div class="content-container">
+        <div class="container">
+            <div *ngIf="offices.length === 0">
+                <h1>Офисов не найдено.</h1>
+            </div>
+            <p>
+            </p>
+            <div class="grid">
+                <div *ngFor="let office of offices" class="card" tuiAppearance="floating" tuiCardLarge>
+                    <app-card-office [officeInfo]="office"></app-card-office>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

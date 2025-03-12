@@ -1,8 +1,9 @@
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { OfficeService } from '../services/office.service';
-import { IOffice } from '../interfaces/ioffice';
-import { IWorker } from '../interfaces/IWorker';
+import { IOffice } from '../interfaces/office';
+import { IWorker } from '../interfaces/i-worker';
+
 
 @Injectable({
   providedIn: 'root',

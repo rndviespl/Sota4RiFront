@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { ITypePosition } from '../interfaces/itype-position';
+import { ITypePosition } from '../interfaces/type-position';
 
 @Injectable({
   providedIn: 'root',

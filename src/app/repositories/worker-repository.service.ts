@@ -1,8 +1,8 @@
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { WorkerService } from '../services/worker.service';
-import { IWorkShift } from '../interfaces/iwork-shift';
-import { IWorker } from '../interfaces/IWorker';
+import { IWorkShift } from '../interfaces/work-shift';
+import { IWorker } from '../interfaces/i-worker';
 
 @Injectable({
   providedIn: 'root',

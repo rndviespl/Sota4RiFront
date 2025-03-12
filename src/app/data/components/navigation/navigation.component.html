@@ -1,0 +1,82 @@
+<div class="layout-container" [ngClass]="{'aside-collapsed': isSidebarCollapsed}">
+    <aside tuiTheme="light" class="full-height-aside custom-aside" [tuiNavigationAside]="true">
+        <header>
+            <button iconStart="@tui.home" tuiAsideItem type="button" (click)="handleToggle()" class="custom-toggle-button">
+                <span tuiFade *ngIf="!isSidebarCollapsed">Navigation</span>
+            </button>
+        </header>
+
+        <tui-aside-group [(open)]="menuStates.office" class="custom-aside-group">
+            <button tuiAsideItem tuiChevron type="button" (click)="toggleMenu('office')" class="custom-aside-button">
+                Office
+                <ng-template>
+                    <button tuiAsideItem type="button" routerLink="/Office" class="custom-aside-button">Get All Offices</button>
+                    <button tuiAsideItem type="button" class="custom-aside-button">Get Office by ID</button>
+                    <button tuiAsideItem type="button" class="custom-aside-button">Create Office</button>
+                    <button tuiAsideItem type="button" class="custom-aside-button">Update Office</button>
+                    <button tuiAsideItem type="button" class="custom-aside-button">Delete Office</button>
+                </ng-template>
+            </button>
+        </tui-aside-group>
+
+        <tui-aside-group [(open)]="menuStates.positionAtWork" class="custom-aside-group">
+            <button tuiAsideItem tuiChevron type="button" (click)="toggleMenu('positionAtWork')" class="custom-aside-button">
+                PositionAtWork
+                <ng-template>
+                    <button tuiAsideItem type="button" class="custom-aside-button">Get All Positions</button>
+                    <button tuiAsideItem type="button" class="custom-aside-button">Get Position by ID</button>
+                    <button tuiAsideItem type="button" class="custom-aside-button">Create Position</button>
+                    <button tuiAsideItem type="button" class="custom-aside-button">Update Position</button>
+                    <button tuiAsideItem type="button" class="custom-aside-button">Delete Position</button>
+                </ng-template>
+            </button>
+        </tui-aside-group>
+
+        <tui-aside-group [(open)]="menuStates.typePosition" class="custom-aside-group">
+            <button tuiAsideItem tuiChevron type="button" (click)="toggleMenu('typePosition')" class="custom-aside-button">
+                TypePosition
+                <ng-template>
+                    <button tuiAsideItem type="button" class="custom-aside-button">Get All Type Positions</button>
+                    <button tuiAsideItem type="button" class="custom-aside-button">Get Type Position by ID</button>
+                    <button tuiAsideItem type="button" class="custom-aside-button">Create Type Position</button>
+                    <button tuiAsideItem type="button" class="custom-aside-button">Update Type Position</button>
+                    <button tuiAsideItem type="button" class="custom-aside-button">Delete Type Position</button>
+                </ng-template>
+            </button>
+        </tui-aside-group>
+
+        <tui-aside-group [(open)]="menuStates.workShift" class="custom-aside-group">
+            <button tuiAsideItem tuiChevron type="button" (click)="toggleMenu('workShift')" class="custom-aside-button">
+                WorkShift
+                <ng-template>
+                    <button tuiAsideItem type="button" class="custom-aside-button">Get All Work Shifts</button>
+                    <button tuiAsideItem type="button" class="custom-aside-button">Get Work Shift by ID</button>
+                    <button tuiAsideItem type="button" class="custom-aside-button">Create Work Shift</button>
+                    <button tuiAsideItem type="button" class="custom-aside-button">Update Work Shift</button>
+                    <button tuiAsideItem type="button" class="custom-aside-button">Delete Work Shift</button>
+                </ng-template>
+            </button>
+        </tui-aside-group>
+
+        <tui-aside-group [(open)]="menuStates.worker" class="custom-aside-group">
+            <button tuiAsideItem tuiChevron type="button" (click)="toggleMenu('worker')" class="custom-aside-button">
+                Worker
+                <ng-template>
+                    <button tuiAsideItem type="button" class="custom-aside-button">Get All Workers</button>
+                    <button tuiAsideItem type="button" class="custom-aside-button">Get Worker by ID</button>
+                    <button tuiAsideItem type="button" class="custom-aside-button">Create Worker</button>
+                    <button tuiAsideItem type="button" class="custom-aside-button">Update Worker</button>
+                    <button tuiAsideItem type="button" class="custom-aside-button">Delete Worker</button>
+                </ng-template>
+            </button>
+        </tui-aside-group>
+
+        <hr />
+    </aside>
+
+    <div class="content-container">
+        <div class="custom-portal">
+            <ng-container #viewContainer></ng-container>
+        </div>
+    </div>
+</div>

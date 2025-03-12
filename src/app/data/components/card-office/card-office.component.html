@@ -1,0 +1,10 @@
+<div class="office-card" (click)="onSelectOffice()">
+    <div class="office-header">
+      <h3>{{ officeInfo.town || "N/A" }}</h3>
+      <div class="office-actions">
+      </div>
+    </div>
+    <p>{{ officeInfo.address }}</p>
+    <p>Office Number: {{ officeInfo.officeNum || "N/A" }}</p>
+    <p>Workers Count: {{ officeInfo.workersCount || 0 }}</p>
+  </div>
