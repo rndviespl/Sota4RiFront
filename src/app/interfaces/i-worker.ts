@@ -1,5 +1,4 @@
-import { IOffice } from "./office";
-import { IPositionAtWork } from "./position-at-work";
+
 
 export interface IWorker {
     workerId: number;
@@ -10,6 +9,4 @@ export interface IWorker {
     startDate: Date;
     endDate?: Date;
     officeId: number;
-    office?: IOffice;
-    position?: IPositionAtWork;
 }

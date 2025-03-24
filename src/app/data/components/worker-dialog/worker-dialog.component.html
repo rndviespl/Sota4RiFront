@@ -1,0 +1,108 @@
+<tui-input
+  #surnameInput
+  tuiAutoFocus
+  tuiTextfieldSize="m"
+  maxlength="200"
+  [(ngModel)]="data.surname"
+  (input)="onInput($event)"
+  (keydown.enter)="submit($event)"
+  (keydown.arrowDown)="moveFocus(nameInputRef)"
+  (keydown.arrowUp)="moveFocus(nameInputRef)"
+>
+  Фамилия
+</tui-input>
+<br />
+<tui-input
+  #nameInput
+  tuiAutoFocus
+  tuiTextfieldSize="m"
+  maxlength="200"
+  [(ngModel)]="data.name"
+  (input)="onInput($event)"
+  (keydown.enter)="submit($event)"
+  (keydown.arrowUp)="moveFocus(surnameInputRef)"
+  (keydown.arrowDown)="moveFocus(patronymicInputRef)"
+>
+  Имя
+</tui-input>
+<br />
+<tui-input
+  #patronymicInput
+  tuiAutoFocus
+  tuiTextfieldSize="m"
+  maxlength="200"
+  [(ngModel)]="data.patronymic"
+  (input)="onInput($event)"
+  (keydown.enter)="submit($event)"
+  (keydown.arrowUp)="moveFocus(nameInputRef)"
+  (keydown.arrowDown)="moveFocus(startDateInputRef)"
+>
+  Отчество
+</tui-input>
+<br />
+<tui-input
+  #startDateInput
+  tuiAutoFocus
+  tuiTextfieldSize="m"
+  maxlength="10"
+  [(ngModel)]="data.startDate"
+  (input)="onInput($event)"
+  (keydown.enter)="submit($event)"
+  (keydown.arrowUp)="moveFocus(patronymicInputRef)"
+  (keydown.arrowDown)="moveFocus(endDateInputRef)"
+>
+  Дата начала работы
+</tui-input>
+<br />
+<tui-input
+  #endDateInput
+  tuiAutoFocus
+  tuiTextfieldSize="m"
+  maxlength="10"
+  [(ngModel)]="data.endDate"
+  (input)="onInput($event)"
+  (keydown.enter)="submit($event)"
+  (keydown.arrowUp)="moveFocus(startDateInputRef)"
+  (keydown.arrowDown)="moveFocus(officeIdInputRef)"
+>
+  Дата окончания работы
+</tui-input>
+<br />
+<tui-input
+  #officeIdInput
+  tuiAutoFocus
+  tuiTextfieldSize="m"
+  maxlength="200"
+  [(ngModel)]="data.officeId"
+  (input)="onInput($event)"
+  (keydown.enter)="submit($event)"
+  (keydown.arrowUp)="moveFocus(endDateInputRef)"
+  (keydown.arrowDown)="moveFocus(positionIdInputRef)"
+>
+  ID Офиса
+</tui-input>
+<br />
+<tui-input
+  #positionIdInput
+  tuiAutoFocus
+  tuiTextfieldSize="m"
+  maxlength="200"
+  [(ngModel)]="data.positionId"
+  (input)="onInput($event)"
+  (keydown.enter)="submit($event)"
+  (keydown.arrowUp)="moveFocus(officeIdInputRef)"
+>
+  ID Должности
+</tui-input>
+<br />
+<p>
+  <button
+    size="m"
+    tuiButton
+    type="button"
+    [disabled]="!hasValue"
+    (click)="submit($event)"
+  >
+    Отправить
+  </button>
+</p>

@@ -1,1 +1,16 @@
-<p>page-worker works!</p>
+<div class="layout-container" [ngClass]="{'aside-collapsed': isSidebarCollapsed}">
+    <app-navigation (toggleSidebar)="toggleSidebar()"></app-navigation>
+    <div class="content-container">
+      <div class="container">
+        <div *ngIf="workers.length === 0">
+          <h1>Работников не найдено.</h1>
+        </div>
+        <div class="grid">
+          <div *ngFor="let worker of workers" class="card" tuiAppearance="floating" tuiCardLarge>
+            <app-card-worker [workerInfo]="worker"></app-card-worker>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  

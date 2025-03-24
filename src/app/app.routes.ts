@@ -25,16 +25,16 @@ export const routes: Routes = [
     {
         path: 'TypePosition',
         component: PageTypePositionComponent,
-        title:'Должности'
+        title:'Тип должности'
     },
     {
         path: 'WorkShift',
         component: PageWorkShiftComponent,
-        title:'Должности'
+        title:'Смены'
     },
     {
         path: 'Worker',
         component: PageWorkerComponent,
-        title:'Должности'
+        title:'Работники'
     },
 ];

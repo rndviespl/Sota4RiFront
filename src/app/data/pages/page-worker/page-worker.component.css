@@ -1,0 +1,84 @@
+.layout-container {
+    display: flex;
+    height: 100vh;
+}
+
+.full-height-aside {
+    width: 250px;
+    height: 100%;
+    overflow-y: auto;
+    color: white;
+    font-size: 1.1rem;
+    background-color: #000000;
+    transition: width 0.3s;
+}
+
+.content-container {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    transition: margin-left 0.3s;
+}
+
+.layout-container.aside-collapsed .full-height-aside {
+    width: 60px;
+}
+
+.layout-container.aside-collapsed .content-container {
+    margin-left: 60px;
+}
+
+.container {
+    padding: 20px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.card {
+    background: rgb(0 0 0 / 3%);
+    border-radius: 10px;
+    box-shadow: 0 2px 4px rgb(0 0 0 / 22%);
+    padding: 20px;
+    padding-bottom: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: normal;
+    position: relative;
+    transition: transform 0.3s, box-shadow 0.3s;
+    max-height: 300px;
+    overflow-y: auto;
+    border: 1px solid #ccc;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+@media (max-width: 1200px) {
+    .grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 992px) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+p {
+    word-wrap: break-word;
+    white-space: normal;
+}
