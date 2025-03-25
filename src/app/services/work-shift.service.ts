@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { IWorkShift } from '../interfaces/work-shift';
 
@@ -23,6 +23,14 @@ export class WorkShiftService {
     return this.http.get<IWorkShift[]>(`${this.baseUrl}/date?date=${date}`);
   }
 
+  getWorkShiftsByWorkerId(workerId: number, pageNumber: number, pageSize: number): Observable<any> {
+    let params = new HttpParams()
+      .set('pageNumber', pageNumber.toString())
+      .set('pageSize', pageSize.toString());
+
+    return this.http.get<any>(`${this.baseUrl}/worker/${workerId}`, { params });
+  }
+  
   createWorkShift(workShift: IWorkShift): Observable<IWorkShift> {
     return this.http.post<IWorkShift>(this.baseUrl, workShift);
   }

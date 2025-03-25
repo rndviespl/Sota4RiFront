@@ -1,1 +1,14 @@
-<p>card-work-shift works!</p>
+<div class="work-shift-card" (click)="onSelectWorkShift()">
+    <div class="work-shift-header">
+      <h3>Смена {{ workShiftInfo.workShiftId }}</h3>
+    </div>
+    <p>Работник: {{ workShiftInfo.workerId }}</p>
+    <p>Начало: {{ workShiftInfo.startShift | date:'short' }}</p>
+    <p>Окончание: {{ workShiftInfo.endShift | date:'short' }}</p>
+    <p>Запланированное начало: {{ workShiftInfo.scheduledStartShift | date:'short' }}</p>
+    <p>Запланированное окончание: {{ workShiftInfo.scheduledEndShift | date:'short' }}</p>
+    <p>Статус: {{ workShiftInfo.isCompleted ? 'Была завершена' : 'Была не завершена' }}</p>
+    <p>Статус начала: {{ workShiftInfo.isStarted ? 'Была начата' : 'Была не начата' }}</p>
+    <p *ngIf="workShiftInfo.descriptionManualEntry">Описание: {{ workShiftInfo.descriptionManualEntry }}</p>
+  </div>
+  
