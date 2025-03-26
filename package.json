@@ -26,7 +26,7 @@
     "@taiga-ui/event-plugins": "^4.0.2",
     "@taiga-ui/icons": "^4.27.1",
     "@taiga-ui/kit": "^4.27.1",
-    "@taiga-ui/layout": "^4.27.1",
+    "@taiga-ui/layout": "^4.30.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
     "zone.js": "~0.15.0"

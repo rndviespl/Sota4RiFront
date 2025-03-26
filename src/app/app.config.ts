@@ -7,5 +7,5 @@ import { routes } from './app.routes';
 import { provideHttpClient } from "@angular/common/http";
 
 export const appConfig: ApplicationConfig = {
-  providers: [provideAnimations(),provideHttpClient(), provideZoneChangeDetection({ eventCoalescing: true }), provideRouter(routes), NG_EVENT_PLUGINS]
+  providers: [provideAnimations(),NG_EVENT_PLUGINS, provideHttpClient(), provideZoneChangeDetection({ eventCoalescing: true }), provideRouter(routes), ]
 };

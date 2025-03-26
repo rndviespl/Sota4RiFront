@@ -1,5 +1,6 @@
 <div class="worker-card" (click)="onSelectWorker()">
   <i (click)="openEditDialog()" class="fas fa-edit">Edit</i>
+  <app-icon-trash [item]="workerInfo" (responseAlert)="onDeleteConfirmed()"></app-icon-trash>
   <div class="worker-header">
     <h3>{{ workerInfo.surname }} {{ workerInfo.name }} {{ workerInfo.patronymic }}</h3>
     <div class="worker-actions">

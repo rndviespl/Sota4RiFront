@@ -5,13 +5,15 @@ import { RouterModule } from '@angular/router';
 import { WorkerRepositoryService } from '../../../repositories/worker-repository.service';
 import { TuiDialogService, TuiAlertService, tuiDialog } from '@taiga-ui/core';
 import { WorkerDialogComponent } from '../worker-dialog/worker-dialog.component';
+import { IconTrashComponent } from '../icon-trash/icon-trash.component';
 
 @Component({
   selector: 'app-card-worker',
   imports: [
     CommonModule,
     RouterModule,
-    WorkerDialogComponent
+    WorkerDialogComponent,
+    IconTrashComponent
   ],
   templateUrl: './card-worker.component.html',
   styleUrls: ['./card-worker.component.css'],
@@ -52,44 +54,30 @@ export class CardWorkerComponent {
   
   openEditDialog(): void {
     this.oldName = this.workerInfo.name;
+    // Open the dialog with the current worker info
     this.dialog({ ...this.workerInfo }).subscribe({
-      next: (data) => this.handleEditDialogData(data),
+      next: (data) => {
+        // Handle the data returned from the dialog
+        this.workerRepository.updateWorker(data.workerId, data).subscribe({
+          next: (response) => {
+            // Handle successful worker update
+            console.log('Работник обновлен:', response);
+            this.workerInfo = data;
+            this.cd.markForCheck();
+            // this.alerts
+            //   .open('Работник успешно обновлен', { appearance: 'success' })
+            //   .subscribe();
+          },
+          error: (error) => {
+            // Handle errors during worker update
+            this.handleError('Ошибка при обновлении работника', error);
+          },
+        });
+      },
       complete: () => console.info('Dialog closed'),
     });
   }
-
-  onDeleteConfirmed(): void {
-    this.workerRepository.deleteWorker(this.workerInfo.workerId).subscribe({
-      next: () => this.handleWorkerDeletion(),
-      error: (error) => this.handleError('Ошибка при удалении работника', error),
-    });
-  }
-
-  private handleEditDialogData(data: IWorker): void {
-    this.workerRepository.updateWorker(data.workerId, data).subscribe({
-      next: (response) => this.handleWorkerUpdate(response, data),
-      error: (error) => this.handleWorkerUpdateError(error),
-    });
-  }
-
-  private handleWorkerUpdate(response: IWorker, data: IWorker): void {
-    console.log('Работник обновлен:', response);
-    this.workerInfo = data;
-    this.cd.markForCheck();
-    this.alerts
-      .open('Работник успешно обновлен', { appearance: 'success' })
-      .subscribe();
-  }
-
-  private handleWorkerUpdateError(error: any): void {
-    this.handleError('Ошибка при обновлении работника', error);
-  }
-
-  private handleWorkerDeletion(): void {
-    console.log(`Работник "${this.workerInfo.name}" удален.`);
-    this.workerSelected.emit(this.workerInfo);
-  }
-
+  
   private handleError(message: string, error: any): void {
     console.error(message, error);
     if (error.status === 409) {
@@ -101,5 +89,16 @@ export class CardWorkerComponent {
     } else {
       this.alerts.open(message, { appearance: 'negative' }).subscribe();
     }
+  }
+
+   onDeleteConfirmed(): void {
+    this.workerRepository.deleteWorker(this.workerInfo.workerId).subscribe({
+      next: () => this.handleWorkerDeletion(),
+      error: (error) => this.handleError('Ошибка при удалении работника', error),
+    });
+  }
+   private handleWorkerDeletion(): void {
+    console.log(`Работник "${this.workerInfo.name}" удален.`);
+    this.workerSelected.emit(this.workerInfo);
   }
 }

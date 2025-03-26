@@ -111,7 +111,7 @@ export class WorkerDialogComponent {
   private showSuccess(message: string): void {
     this.alerts
       .open(message, {
-        label: 'Успех',
+        label: 'Восхитительно',
         appearance: 'success',
         autoClose: 5000,
       })
