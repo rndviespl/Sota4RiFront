@@ -28,8 +28,8 @@ export class WorkerService {
     return this.http.post<IWorker>(this.baseUrl, worker);
   }
 
-  updateWorker(id: number, worker: IWorker): Observable<void> {
-    return this.http.put<void>(`${this.baseUrl}/${id}`, worker);
+  updateWorker(id: number, worker: IWorker): Observable<IWorker> {
+    return this.http.put<IWorker>(`${this.baseUrl}/${id}`, worker);
   }
 
   deleteWorker(id: number): Observable<void> {

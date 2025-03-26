@@ -26,7 +26,7 @@ export class WorkerRepositoryService {
     return this.workerService.createWorker(worker);
   }
 
-  updateWorker(id: number, worker: IWorker): Observable<void> {
+  updateWorker(id: number, worker: IWorker): Observable<IWorker> {
     return this.workerService.updateWorker(id, worker);
   }
 

@@ -1,15 +1,9 @@
-import { ElementRef, TemplateRef } from '@angular/core';
-import { Component, inject, ViewChild } from '@angular/core';
+import { Component, inject, ViewChild, ElementRef, TemplateRef } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TuiAutoFocus } from '@taiga-ui/cdk';
-import type { TuiDialogContext } from '@taiga-ui/core';
-import { TuiAlertService, TuiButton, TuiDialogService, TuiTextfield } from '@taiga-ui/core';
+import { TuiAlertService, TuiButton, TuiDialogContext, TuiDialogService, TuiTextfield } from '@taiga-ui/core';
 import { TuiDataListWrapper, TuiSlider } from '@taiga-ui/kit';
-import {
-  TuiInputModule,
-  TuiSelectModule,
-  TuiTextfieldControllerModule,
-} from '@taiga-ui/legacy';
+import { TuiInputModule, TuiSelectModule, TuiTextfieldControllerModule } from '@taiga-ui/legacy';
 import { injectContext } from '@taiga-ui/polymorpheus';
 import { IWorker } from "../../../interfaces/i-worker";
 import { WorkerRepositoryService } from '../../../repositories/worker-repository.service';
@@ -43,10 +37,7 @@ export class WorkerDialogComponent {
   private readonly dialogs = inject(TuiDialogService);
   private readonly workerRepository = inject(WorkerRepositoryService);
 
-  public readonly context =
-    injectContext<
-      TuiDialogContext<IWorker, IWorker>
-    >();
+  public readonly context = injectContext<TuiDialogContext<IWorker, IWorker>>();
 
   protected get hasValue(): boolean {
     return this.data.surname.trim() !== '' && this.data.name.trim() !== '';
