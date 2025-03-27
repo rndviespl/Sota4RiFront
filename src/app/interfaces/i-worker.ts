@@ -1,3 +1,6 @@
+import { TuiDay } from "@taiga-ui/cdk";
+import { IOffice } from "./office";
+import { IPositionAtWork } from "./position-at-work";
 
 
 export interface IWorker {
@@ -6,7 +9,9 @@ export interface IWorker {
     surname: string;
     name: string;
     patronymic: string;
-    startDate: Date;
-    endDate?: Date;
+    startDate: TuiDay;
+    endDate?: TuiDay| null;
     officeId: number;
+    office?: IOffice[];
+    position?: IPositionAtWork[];
 }

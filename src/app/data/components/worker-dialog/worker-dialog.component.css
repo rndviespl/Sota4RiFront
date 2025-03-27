@@ -1,0 +1,18 @@
+/* Add this to your component's CSS file */
+.tui-input-date .tui-calendar {
+    z-index: 1050; /* Ensure this is higher than other elements */
+  }
+  
+  .dialog-container {
+    overflow: visible; /* Ensure the dialog does not clip the date picker */
+  }
+  /* Убедитесь, что календарь имеет достаточный z-index */
+.tui-calendar {
+    z-index: 1050 !important;
+  }
+  
+  /* Убедитесь, что диалоговое окно не обрезает содержимое */
+  .dialog-container {
+    overflow: visible;
+  }
+  

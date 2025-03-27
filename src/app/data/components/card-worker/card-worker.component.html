@@ -1,14 +1,16 @@
 <div class="worker-card" (click)="onSelectWorker()">
-  <i (click)="openEditDialog()" class="fas fa-edit">Edit</i>
-  <app-icon-trash [item]="workerInfo" (responseAlert)="onDeleteConfirmed()"></app-icon-trash>
   <div class="worker-header">
     <h3>{{ workerInfo.surname }} {{ workerInfo.name }} {{ workerInfo.patronymic }}</h3>
-    <div class="worker-actions">
-      <!-- Add any action buttons here -->
+    <div class="icons">
+      <tui-icon icon="@tui.settings" [style.font-size.rem]="1.5" (click)="openEditDialog()" />
+      <app-icon-trash [item]="workerInfo" (responseAlert)="onDeleteConfirmed()"></app-icon-trash>
     </div>
   </div>
-  <p>Position ID: {{ workerInfo.positionId }}</p>
-  <p>Office ID: {{ workerInfo.officeId }}</p>
-  <p>Начало работы: {{ workerInfo.startDate }}</p>
-  <p>Конец работы: {{ workerInfo.endDate }}</p>
+
+  <div class="worker-details">
+    <p>Адрес офиса: {{ officeInfo?.town }}, {{ officeInfo?.address }}</p>
+    <p>Должность: {{ positionInfo?.name }}</p>
+    <p>Начало работы: {{ workerInfo.startDate }}</p>
+    <p>Конец работы: {{ workerInfo.endDate }}</p>
+  </div>
 </div>

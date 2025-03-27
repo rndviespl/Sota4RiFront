@@ -16,17 +16,21 @@
   Отчество
 </tui-input>
 <br />
-<tui-input #startDateInput tuiAutoFocus tuiTextfieldSize="m" maxlength="10" [(ngModel)]="data.startDate"
-  (input)="onInput($event)" (keydown.enter)="submit($event)" (keydown.arrowUp)="moveFocus(patronymicInputRef)"
-  (keydown.arrowDown)="moveFocus(endDateInputRef)">
-  Дата начала работы
-</tui-input>
-<br />
-<tui-input #endDateInput tuiAutoFocus tuiTextfieldSize="m" maxlength="10" [(ngModel)]="data.endDate"
-  (input)="onInput($event)" (keydown.enter)="submit($event)" (keydown.arrowUp)="moveFocus(startDateInputRef)"
-  (keydown.arrowDown)="moveFocus(officeIdInputRef)">
-  Дата окончания работы
-</tui-input>
+<div class="dialog-container">
+  <tui-input-date [max]="max" [min]="min" [(ngModel)]="data.startDate" (input)="onInput($event)"
+    (keydown.enter)="submit($event)" (keydown.arrowUp)="moveFocus(patronymicInputRef)"
+    (keydown.arrowDown)="moveFocus(endDateInputRef)">
+    Дата начала работы
+  </tui-input-date>
+
+  <tui-input-date [items]="items" [min]="data.startDate || min" [(ngModel)]="data.endDate" (input)="onInput($event)"
+    (keydown.enter)="submit($event)" (keydown.arrowUp)="moveFocus(startDateInputRef)"
+    (keydown.arrowDown)="moveFocus(officeIdInputRef)">
+    Дата окончания работы
+  </tui-input-date>
+</div>
+
+
 <br />
 <tui-input #officeIdInput tuiAutoFocus tuiTextfieldSize="m" maxlength="200" [(ngModel)]="data.officeId"
   (input)="onInput($event)" (keydown.enter)="submit($event)" (keydown.arrowUp)="moveFocus(endDateInputRef)"

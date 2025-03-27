@@ -3,10 +3,12 @@ import { FormsModule } from '@angular/forms';
 import { TuiAutoFocus } from '@taiga-ui/cdk';
 import { TuiAlertService, TuiButton, TuiDialogContext, TuiDialogService, TuiTextfield } from '@taiga-ui/core';
 import { TuiDataListWrapper, TuiSlider } from '@taiga-ui/kit';
-import { TuiInputModule, TuiSelectModule, TuiTextfieldControllerModule } from '@taiga-ui/legacy';
+import { TuiInputModule, TuiSelectModule, TuiTextfieldControllerModule, TuiInputDateModule } from '@taiga-ui/legacy';
 import { injectContext } from '@taiga-ui/polymorpheus';
 import { IWorker } from "../../../interfaces/i-worker";
 import { WorkerRepositoryService } from '../../../repositories/worker-repository.service';
+import { TuiDay } from '@taiga-ui/cdk';
+import { TuiNamedDay} from '@taiga-ui/legacy';
 
 @Component({
   selector: 'app-worker-edit-dialog',
@@ -20,6 +22,7 @@ import { WorkerRepositoryService } from '../../../repositories/worker-repository
     TuiSlider,
     TuiTextfield,
     TuiTextfieldControllerModule,
+    TuiInputDateModule,
   ],
   templateUrl: './worker-dialog.component.html',
   styleUrls: ['./worker-dialog.component.css'],
@@ -38,6 +41,12 @@ export class WorkerDialogComponent {
   private readonly workerRepository = inject(WorkerRepositoryService);
 
   public readonly context = injectContext<TuiDialogContext<IWorker, IWorker>>();
+
+  protected from: TuiDay | null = null;
+  protected to: TuiDay | null = null;
+  protected min = new TuiDay(2017, 9, 4);
+  protected max = TuiDay.currentLocal();
+  protected items: any[] = []; // Populate this with actual data as needed
 
   protected get hasValue(): boolean {
     return this.data.surname.trim() !== '' && this.data.name.trim() !== '';
@@ -66,7 +75,7 @@ export class WorkerDialogComponent {
         this.context.completeWith(createdWorker);
         this.showSuccess('Работник успешно создан.');
       },
-      error: (err) => {
+      error: () => {
         this.showError('Ошибка при создании работника.');
       },
     });
@@ -78,14 +87,16 @@ export class WorkerDialogComponent {
         this.context.completeWith(this.data);
         this.showSuccess('Работник успешно обновлен.');
       },
-      error: (err) => {
+      error: () => {
         this.showError('Ошибка при обновлении работника.');
       },
     });
   }
 
   protected showDialog(content: TemplateRef<TuiDialogContext>): void {
-    this.dialogs.open(content, { dismissible: true }).subscribe();
+    this.dialogs.open(content, {
+      dismissible: true
+    }).subscribe();
   }
 
   private showWarning(message: string): void {
@@ -136,10 +147,22 @@ export class WorkerDialogComponent {
         this.data.patronymic = finalValue;
         break;
       case 'startDateInput':
-        this.data.startDate = new Date(finalValue);
+        const startDate = new Date(finalValue);
+        if (isNaN(startDate.getTime())) {
+          console.error('Invalid start date:', finalValue);
+          this.showError('Некорректная дата начала работы.');
+        } else {
+          this.data.startDate = TuiDay.fromUtcNativeDate(startDate);
+        }
         break;
       case 'endDateInput':
-        this.data.endDate = new Date(finalValue);
+        const endDate = new Date(finalValue);
+        if (isNaN(endDate.getTime())) {
+          console.error('Invalid end date:', finalValue);
+          this.showError('Некорректная дата окончания работы.');
+        } else {
+          this.data.endDate = TuiDay.fromUtcNativeDate(endDate);
+        }
         break;
       case 'officeIdInput':
         this.data.officeId = Number(finalValue);

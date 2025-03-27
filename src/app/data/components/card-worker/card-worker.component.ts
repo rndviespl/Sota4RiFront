@@ -3,9 +3,11 @@ import { IWorker } from '../../../interfaces/i-worker';
 import { CommonModule, DatePipe } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { WorkerRepositoryService } from '../../../repositories/worker-repository.service';
-import { TuiDialogService, TuiAlertService, tuiDialog } from '@taiga-ui/core';
+import { TuiDialogService, TuiAlertService, tuiDialog, TuiIcon } from '@taiga-ui/core';
 import { WorkerDialogComponent } from '../worker-dialog/worker-dialog.component';
 import { IconTrashComponent } from '../icon-trash/icon-trash.component';
+import { IOffice } from '../../../interfaces/office';
+import { IPositionAtWork } from '../../../interfaces/position-at-work';
 
 @Component({
   selector: 'app-card-worker',
@@ -13,13 +15,16 @@ import { IconTrashComponent } from '../icon-trash/icon-trash.component';
     CommonModule,
     RouterModule,
     WorkerDialogComponent,
-    IconTrashComponent
+    IconTrashComponent,
+    TuiIcon
   ],
   templateUrl: './card-worker.component.html',
-  styleUrls: ['./card-worker.component.css'],
+  styleUrls: ['./card-worker.component.css', '../../styles/card.css'],
 })
 export class CardWorkerComponent {
   @Input() workerInfo!: IWorker;
+   @Input() officeInfo!: IOffice;
+   @Input() positionInfo!: IPositionAtWork;
   @Output() workerSelected = new EventEmitter<IWorker>();
   @Output() editWorker = new EventEmitter<IWorker>();
   private oldName: string | null = null;
