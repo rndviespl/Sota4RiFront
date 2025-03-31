@@ -1,7 +1,7 @@
 import { Component, Input, Output, EventEmitter, ChangeDetectorRef } from '@angular/core';
 import { IWorker } from '../../../interfaces/i-worker';
 import { CommonModule, DatePipe } from '@angular/common';
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { WorkerRepositoryService } from '../../../repositories/worker-repository.service';
 import { TuiDialogService, TuiAlertService, tuiDialog, TuiIcon } from '@taiga-ui/core';
 import { WorkerDialogComponent } from '../worker-dialog/worker-dialog.component';
@@ -19,7 +19,9 @@ import { IPositionAtWork } from '../../../interfaces/position-at-work';
     TuiIcon
   ],
   templateUrl: './card-worker.component.html',
-  styleUrls: ['./card-worker.component.css', '../../styles/card.css'],
+  styleUrls: ['./card-worker.component.css',
+    //  '../../styles/card.css'
+    ],
 })
 export class CardWorkerComponent {
   @Input() workerInfo!: IWorker;
@@ -33,7 +35,8 @@ export class CardWorkerComponent {
     private workerRepository: WorkerRepositoryService,
     private dialogs: TuiDialogService,
     private alerts: TuiAlertService,
-    private cd: ChangeDetectorRef
+    private cd: ChangeDetectorRef,
+    private router: Router // добавляем Router
   ) {}
 
   // Use dates directly if they are already Date objects
@@ -46,7 +49,7 @@ export class CardWorkerComponent {
   }
 
   onSelectWorker() {
-    this.workerSelected.emit(this.workerInfo);
+    this.router.navigate(['/WorkShift', this.workerInfo.workerId]);
   }
 
   onEditWorker() {

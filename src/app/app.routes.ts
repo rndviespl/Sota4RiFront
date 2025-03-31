@@ -8,7 +8,7 @@ import { PageTypePositionComponent } from './data/pages/page-type-position/page-
 
 export const routes: Routes = [
     {
-        path:'',
+        path: '',
         component: NavigationComponent,
         title: 'Home page'
     },
@@ -20,21 +20,26 @@ export const routes: Routes = [
     {
         path: 'PositionAtWork',
         component: PagePositionComponent,
-        title:'Должности'
+        title: 'Должности'
     },
     {
         path: 'TypePosition',
         component: PageTypePositionComponent,
-        title:'Тип должности'
+        title: 'Тип должности'
     },
     {
         path: 'WorkShift',
         component: PageWorkShiftComponent,
-        title:'Смены'
+        title: 'Смены'
+    },
+    {
+        path: 'WorkShift/:workerId',
+        component: PageWorkShiftComponent,
+        title: 'Смены работника'
     },
     {
         path: 'Worker',
         component: PageWorkerComponent,
-        title:'Работники'
+        title: 'Работники'
     },
 ];
