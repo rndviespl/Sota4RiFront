@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, Input } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { WorkShiftRepositoryService } from '../../../repositories/work-shift-repository.service';
 import { IWorkShift } from '../../../interfaces/work-shift';
@@ -6,28 +6,37 @@ import { CommonModule } from '@angular/common';
 import { CardWorkShiftComponent } from '../../components/card-work-shift/card-work-shift.component';
 import { ActivatedRoute, RouterModule } from '@angular/router';
 import { NavigationComponent } from '../../components/navigation/navigation.component';
+import { HeaderComponent } from '../../components/header/header.component';
+import { tuiDialog } from '@taiga-ui/core';
+import { WorkShiftDialogComponent } from '../../components/work-shift-dialog/work-shift-dialog.component';
 
 @Component({
   selector: 'app-page-work-shift',
-  imports:[  
-      CommonModule,
-      CardWorkShiftComponent,
-      RouterModule,
-      NavigationComponent
-    ],
+  imports: [
+    CommonModule,
+    CardWorkShiftComponent,
+    RouterModule,
+    NavigationComponent,
+    HeaderComponent
+  ],
   templateUrl: './page-work-shift.component.html',
   styleUrls: ['./page-work-shift.component.css']
 })
 export class PageWorkShiftComponent implements OnInit, OnDestroy {
+  @Input() workShiftInfo!: IWorkShift;
   workShifts: IWorkShift[] = [];
   private sub: Subscription | null = null;
   public isSidebarCollapsed = false;
   private workerId: number | null = null;
-  
+
   constructor(
     private workShiftRepository: WorkShiftRepositoryService,
     private route: ActivatedRoute // добавляем ActivatedRoute
-  ) {}
+  ) { }
+  private readonly workShiftDialog = tuiDialog(WorkShiftDialogComponent, {
+    dismissible: true,
+    label: 'Создать рабочую смену',
+  });
 
   ngOnInit(): void {
     this.workerId = +this.route.snapshot.paramMap.get('workerId')!;
@@ -59,8 +68,21 @@ export class PageWorkShiftComponent implements OnInit, OnDestroy {
       });
     }
   }
-  
+
   toggleSidebar(): void {
     this.isSidebarCollapsed = !this.isSidebarCollapsed;
+  }
+
+  openCreateWorkShiftDialog(): void {
+    this.workShiftDialog({ ...this.workShiftInfo }).subscribe({
+      next: (data) => {
+        console.log('Creating work shift with data:', JSON.stringify(data, null, 2));
+
+      },
+      complete: () => {
+        console.info('Work shift dialog closed');
+        this.loadWorkShifts(); // Reload work shifts after creation  
+      }
+    });
   }
 }

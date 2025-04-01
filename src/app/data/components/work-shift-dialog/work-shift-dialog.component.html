@@ -35,16 +35,13 @@
             Начата
         </label>
         <br />
+        <app-filter-by-input class="filter-input" [label]="'Поиск работника'" [controlName]="'workerId'"
+            [items]="workerNames" (searchQuery)="onWorkerSearch($event)"></app-filter-by-input>
+        <br />
         <p>
             <button size="m" tuiButton type="button" [disabled]="!hasValue" (click)="submit($event)">
                 Отправить
             </button>
         </p>
     </form>
-    <!-- <form [formGroup]="testForm">
-        <tui-input-date-time formControlName="testValue" [max]="max" [min]="min">
-            Choose date and time
-            <input placeholder="OCT 26 1985 01:22" tuiTextfieldLegacy />
-        </tui-input-date-time>
-    </form> -->
 </div>

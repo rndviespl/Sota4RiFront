@@ -1,0 +1,8 @@
+<div class="header">
+  <div>
+    <ng-container *ngIf="buttonText !== ''">
+      <button (click)="Click()">{{ buttonText }}</button>
+    </ng-container>
+    <app-back-button></app-back-button>
+  </div>
+</div>

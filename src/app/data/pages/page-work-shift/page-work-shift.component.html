@@ -1,16 +1,16 @@
 <div class="layout-container" [ngClass]="{'aside-collapsed': isSidebarCollapsed}">
-    <app-navigation (toggleSidebar)="toggleSidebar()"></app-navigation>
-    <div class="content-container">
-      <div class="container">
-        <div *ngIf="workShifts.length === 0">
-          <h1>Смен не найдено.</h1>
-        </div>
-        <div class="grid">
-          <div *ngFor="let workShift of workShifts" class="card">
-            <app-card-work-shift [workShiftInfo]="workShift"></app-card-work-shift>
-          </div>
+  <app-navigation (toggleSidebar)="toggleSidebar()"></app-navigation>
+  <div class="content-container">
+    <app-header [buttonText]="'Добавить смену'" (buttonClick)="openCreateWorkShiftDialog()"></app-header>
+    <div class="container">
+      <div *ngIf="workShifts.length === 0">
+        <h1>Смен не найдено.</h1>
+      </div>
+      <div class="grid">
+        <div *ngFor="let workShift of workShifts" class="card">
+          <app-card-work-shift [workShiftInfo]="workShift"></app-card-work-shift>
         </div>
       </div>
     </div>
   </div>
-  
+</div>

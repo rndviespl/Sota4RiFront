@@ -1,5 +1,5 @@
-import { Component, inject, ViewChild, ElementRef } from '@angular/core';
-import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { Component, inject, ViewChild, ElementRef, OnInit } from '@angular/core';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TuiAutoFocus, TuiDay, TuiTime } from '@taiga-ui/cdk';
 import { TuiAlertService, TuiButton, TuiDialogContext, TuiDialogService, TuiTextfield } from '@taiga-ui/core';
 import { TuiDataListWrapper, TuiSlider, tuiInputDateOptionsProvider } from '@taiga-ui/kit';
@@ -7,6 +7,9 @@ import { TuiInputDateTimeModule, TuiInputModule, TuiSelectModule, TuiTextfieldCo
 import { injectContext } from '@taiga-ui/polymorpheus';
 import { IWorkShift } from "../../../interfaces/work-shift";
 import { WorkShiftRepositoryService } from '../../../repositories/work-shift-repository.service';
+import { WorkerRepositoryService } from '../../../repositories/worker-repository.service';
+import { IWorker } from '../../../interfaces/i-worker';
+import { FilterByInputComponent } from '../filter-by-input/filter-by-input.component';
 
 @Component({
   selector: 'app-work-shift-dialog',
@@ -21,25 +24,19 @@ import { WorkShiftRepositoryService } from '../../../repositories/work-shift-rep
     TuiTextfield,
     TuiTextfieldControllerModule,
     TuiInputDateTimeModule,
+    FilterByInputComponent
   ],
   templateUrl: './work-shift-dialog.component.html',
   styleUrls: ['./work-shift-dialog.component.css'],
   providers: [tuiInputDateOptionsProvider({ nativePicker: true })],
 })
-export class WorkShiftDialogComponent {
+export class WorkShiftDialogComponent implements OnInit {
   @ViewChild('descriptionInput', { read: ElementRef }) descriptionInputRef!: ElementRef;
-
-  protected readonly testForm = new FormGroup({
-    testValue: new FormControl([new TuiDay(2017, 2, 15), new TuiTime(12, 30)]),
-});
-
-public readonly min = new TuiDay(2017, 2, 25);
-
-public readonly max = new TuiDay(2040, 2, 20);
 
   private readonly alerts = inject(TuiAlertService);
   private readonly dialogs = inject(TuiDialogService);
   private readonly workShiftRepository = inject(WorkShiftRepositoryService);
+  private readonly workerRepository = inject(WorkerRepositoryService);
 
   public readonly context = injectContext<TuiDialogContext<IWorkShift, IWorkShift>>();
 
@@ -51,7 +48,13 @@ public readonly max = new TuiDay(2040, 2, 20);
     descriptionManualEntry: new FormControl(''),
     isCompleted: new FormControl(false),
     isStarted: new FormControl(false),
+    workerId: new FormControl<number | null>(null, Validators.required),
   });
+
+  workerNames: string[] = [];
+  filteredWorkerNames: string[] = [];
+  workers: IWorker[] = [];
+  searchQueryActive = false;
 
   protected get hasValue(): boolean {
     return this.workShiftForm.valid;
@@ -61,21 +64,65 @@ public readonly max = new TuiDay(2040, 2, 20);
     return this.context.data;
   }
 
+  ngOnInit(): void {
+    this.loadWorkers();
+  }
+
+  private loadWorkers(): void {
+    this.workerRepository.getAllWorkers().subscribe({
+      next: (workers) => {
+        this.workers = workers;
+        this.workerNames = workers.map(worker => `${worker.surname} ${worker.name} ${worker.patronymic}`);
+        this.filteredWorkerNames = this.workerNames;
+      },
+      error: (error) => {
+        console.error('Error loading workers:', error);
+      }
+    });
+  }
+
   protected submit(event?: Event): void {
     if (event) {
       event.preventDefault();
     }
     if (this.hasValue) {
       const workShiftData = this.workShiftForm.value;
+
+      // Логирование данных перед отправкой
+      console.log('Form Data:', workShiftData);
+
+      // Создаем новый объект с отформатированными датами
+      const formattedWorkShiftData = {
+        ...workShiftData,
+        startShift: this.isValidDateArray(workShiftData.startShift) ? this.formatDate(workShiftData.startShift) : null,
+        endShift: this.isValidDateArray(workShiftData.endShift) ? this.formatDate(workShiftData.endShift) : null,
+        scheduledStartShift: this.isValidDateArray(workShiftData.scheduledStartShift) ? this.formatDate(workShiftData.scheduledStartShift) : null,
+        scheduledEndShift: this.isValidDateArray(workShiftData.scheduledEndShift) ? this.formatDate(workShiftData.scheduledEndShift) : null,
+        workerId: workShiftData.workerId || null, // Убедитесь, что workerId не undefined
+      };
+
+      // Логирование отформатированных данных
+      console.log('Formatted Data:', formattedWorkShiftData);
+
       if (this.data.workShiftId) {
-        this.updateWorkShift(workShiftData);
+        this.updateWorkShift(formattedWorkShiftData);
       } else {
-        this.createWorkShift(workShiftData);
+        this.createWorkShiftFunc(formattedWorkShiftData);
       }
     }
   }
 
-  private createWorkShift(workShiftData: any): void {
+  private isValidDateArray(dateArray: any): dateArray is [TuiDay, TuiTime] {
+    return Array.isArray(dateArray) && dateArray.length === 2 && dateArray[0] instanceof TuiDay && dateArray[1] instanceof TuiTime;
+  }
+
+  private formatDate(date: [TuiDay, TuiTime]): string {
+    const day = date[0];
+    const time = date[1];
+    return `${day.year}-${String(day.month).padStart(2, '0')}-${String(day.day).padStart(2, '0')}T${String(time.hours).padStart(2, '0')}:${String(time.minutes).padStart(2, '0')}:00`;
+  }
+
+  private createWorkShiftFunc(workShiftData: any): void {
     this.workShiftRepository.createWorkShift(workShiftData).subscribe({
       next: (createdWorkShift) => {
         this.context.completeWith(createdWorkShift);
@@ -117,5 +164,27 @@ public readonly max = new TuiDay(2040, 2, 20);
         autoClose: 5000,
       })
       .subscribe();
+  }
+
+  onWorkerSearch(query: string): void {
+    // Обработка поиска работника по имени
+    this.filteredWorkerNames = this.workerNames.filter(name =>
+      name.toLowerCase().includes(query.toLowerCase())
+    );
+    console.log('Filtered Worker Names:', this.filteredWorkerNames);
+  }
+
+  onWorkerSelected(workerName: string): void {
+    // Найти workerId по имени
+    const selectedWorker = this.workers.find(worker =>
+      `${worker.surname} ${worker.name} ${worker.patronymic}` === workerName
+    );
+
+    if (selectedWorker) {
+      this.workShiftForm.get('workerId')?.setValue(selectedWorker.workerId);
+      console.log('Selected Worker ID:', selectedWorker.workerId);
+    } else {
+      console.error('Worker not found:', workerName);
+    }
   }
 }
