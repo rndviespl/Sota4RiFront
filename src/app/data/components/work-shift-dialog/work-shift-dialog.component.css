@@ -1,0 +1,11 @@
+.dialog-container {
+    position: relative;
+    z-index: 1;
+  }
+  
+  tui-input-date-time {
+    position: relative;
+    z-index: 2;
+  }
+  
+@import '~@taiga-ui/core/styles/index.css';

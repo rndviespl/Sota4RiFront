@@ -4,6 +4,8 @@ import {
   ChangeDetectionStrategy,
   EventEmitter,
   Output,
+  Input,
+  ChangeDetectorRef,
 } from '@angular/core';
 import { CommonModule, Location } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -14,6 +16,7 @@ import {
   TuiTitle,
   tuiDialog,
   TuiAlertService,
+  TuiIcon,
 } from '@taiga-ui/core';
 import { TuiChevron, TuiFade } from '@taiga-ui/kit';
 import {
@@ -51,7 +54,9 @@ import { WorkerRepositoryService } from '../../../repositories/worker-repository
     TuiChevron,
     TuiFade,
     RouterModule,
-    TuiNavigation
+    TuiNavigation,
+    WorkShiftDialogComponent,
+    TuiIcon,
   ],
   templateUrl: './navigation.component.html',
   styleUrls: ['./navigation.component.css'],
@@ -64,6 +69,7 @@ import { WorkerRepositoryService } from '../../../repositories/worker-repository
   ],
 })
 export class NavigationComponent extends TuiPortals {
+  @Input() workShiftInfo!: IWorkShift;
   @Output() toggleSidebar = new EventEmitter<void>();
   protected open = true;
   public menuStates = {
@@ -73,47 +79,10 @@ export class NavigationComponent extends TuiPortals {
     workShift: false,
     worker: false,
   };
-  offices:IOffice[]=[];
-  positionAtWorks:IPositionAtWork[]=[];
-  typePositions:ITypePosition[]=[];
-  workers:IWorker[]=[];
-
-   office: IOffice = {
-    officeId: 0,
-    address: '',
-    town: '',
-    officeNum: '',
-    workersCount: 0,
-    workers: [] // This can be populated with IWorker[] if needed
-};
-
- positionAtWork: IPositionAtWork = {
-    positionId: 0,
-    name: '',
-    typeId: undefined,
-    salaryPerMonth: undefined,
-    type: undefined, // This can be populated with ITypePosition if needed
-    workers: [] // This can be populated with IWorker[] if needed
-};
-
- typePosition: ITypePosition = {
-    typeId: 0,
-    name: '',
-    positionAtWorks: [] // This can be populated with IPositionAtWork[] if needed
-};
-
-worker: IWorker = {
-  workerId: 0,
-  positionId: 0,
-  surname: '',
-  name: '',
-  patronymic: '',
-  startDate: new TuiDay(2000, 1, 1), // Provide a default date
-  endDate: null, // Set to null if it's optional or provide a default date
-  officeId: 0,
-  office: [], // This can be populated with IOffice[] if needed
-  position: [] // This can be populated with IPositionAtWork[] if needed
-};
+  offices: IOffice[] = [];
+  positionAtWorks: IPositionAtWork[] = [];
+  typePositions: ITypePosition[] = [];
+  workers: IWorker[] = [];
 
   public isSidebarCollapsed = false;
   location: Location;
@@ -145,12 +114,13 @@ worker: IWorker = {
 
   constructor(
     location: Location,
-    private officeRepositoryService: OfficeRepositoryService,
-    private positionAtWorkRepositoryService: PositionAtWorkRepositoryService,
-    private typePositionRepositoryService: TypePositionRepositoryService,
-    private workShiftRepositoryService: WorkShiftRepositoryService,
-    private workerRepositoryService: WorkerRepositoryService,
-    private alerts: TuiAlertService
+    private officeRepository: OfficeRepositoryService,
+    private positionAtWorkRepository: PositionAtWorkRepositoryService,
+    private typePositionRepository: TypePositionRepositoryService,
+    private workShiftRepository: WorkShiftRepositoryService,
+    private workerRepository: WorkerRepositoryService,
+    private alerts: TuiAlertService,
+    private cd: ChangeDetectorRef
   ) {
     super();
     this.location = location;
@@ -165,215 +135,53 @@ worker: IWorker = {
     this.toggleSidebar.emit();
   }
 
-//   openCreateOfficeDialog(): void {
-//     this.officeDialog(this.office).subscribe({
-//         next: (data: IOffice) => this.handleCreateOfficeData(data),
-//         complete: () => console.info('Office dialog closed'),
-//     });
-// }
-
-// openCreatePositionDialog(): void {
-//     this.positionDialog(this.positionAtWork).subscribe({
-//         next: (data: IPositionAtWork) => this.handleCreatePositionData(data),
-//         complete: () => console.info('Position dialog closed'),
-//     });
-// }
-
-// openCreateTypePositionDialog(): void {
-//     this.typePositionDialog(this.typePosition).subscribe({
-//         next: (data: ITypePosition) => this.handleCreateTypePositionData(data),
-//         complete: () => console.info('Type position dialog closed'),
-//     });
-// }
-
-// openCreateWorkShiftDialog(): void {
-//     this.workShiftDialog(this.workShift).subscribe({
-//         next: (data: IWorkShift) => this.handleCreateWorkShiftData(data),
-//         complete: () => console.info('Work shift dialog closed'),
-//     });
-// }
-
-openCreateWorkerDialog(): void {
-  const worker: IWorker = {
-    workerId: 0,
-    positionId: 0,
-    surname: '',
-    name: '',
-    patronymic: '',
-    startDate: new TuiDay(2000, 1, 1),
-    endDate: null,
-    officeId: 0,
-    office: [],
-    position: []
-  };
-  this.workerDialog(worker).subscribe({
-    next: (data: IWorker) => this.handleWorkerData(data),
-    complete: () => console.info('Worker dialog closed'),
-  });
-}
-
-private handleWorkerData(data: IWorker): void {
-  this.alerts
-    .open('Работник успешно создан или обновлен', { appearance: 'success' })
-    .subscribe();
-}
-
-
-
-  private handleCreateOfficeData(data: IOffice): void {
-    if (this.isOfficeNameExists(data.address)) {
-      this.alerts
-        .open('Ошибка: Офис с таким именем уже существует', {
-          appearance: 'negative',
-        })
-        .subscribe();
-      return;
-    }
-    this.createOffice(data);
-  }
-
-  private handleCreatePositionData(data: IPositionAtWork): void {
-    if (this.isPositionNameExists(data.name)) {
-      this.alerts
-        .open('Ошибка: Позиция с таким именем уже существует', {
-          appearance: 'negative',
-        })
-        .subscribe();
-      return;
-    }
-    this.createPosition(data);
-  }
-
-  private handleCreateTypePositionData(data: ITypePosition): void {
-    if (this.isTypePositionNameExists(data.name)) {
-      this.alerts
-        .open('Ошибка: Тип позиции с таким именем уже существует', {
-          appearance: 'negative',
-        })
-        .subscribe();
-      return;
-    }
-    this.createTypePosition(data);
-  }
-
-  private handleCreateWorkShiftData(data: IWorkShift): void {
-    // if (this.isWorkShiftNameExists(data.name)) {
-    //   this.alerts
-    //     .open('Ошибка: Рабочая смена с таким именем уже существует', {
-    //       appearance: 'negative',
-    //     })
-    //     .subscribe();
-    //   return;
-    // }
-    this.createWorkShift(data);
-  }
-
-  private handleCreateWorkerData(data: IWorker): void {
-    if (this.isWorkerNameExists(data.name)) {
-      this.alerts
-        .open('Ошибка: Работник с таким именем уже существует', {
-          appearance: 'negative',
-        })
-        .subscribe();
-      return;
-    }
-    this.createWorker(data);
-  }
-
-  private createOffice(office: IOffice): void {
-    this.officeRepositoryService.createOffice(office).subscribe({
-      next: (createdOffice) => {
-        console.log('Office created:', createdOffice);
-        this.alerts
-          .open('Офис успешно создан', { appearance: 'success' })
-          .subscribe();
+  openCreateWorkShiftDialog(event: Event): void {
+    event.stopPropagation();
+    this.workShiftDialog(this.workShiftInfo).subscribe({
+      next: (data) => {
+        this.workShiftRepository.createWorkShift(data).subscribe({
+          next: (response) => {
+            console.log('Смена создана:', response);
+            this.workShiftInfo = data;
+            this.cd.markForCheck();
+          },
+          error: (error) => {
+            this.handleError('Ошибка при создании смены', error);
+          },
+        });
       },
-      error: (err) => {
-        console.error('Error creating office:', err);
-        this.handleError(err);
-      },
+      complete: () => console.info('Work shift dialog closed'),
     });
   }
 
-  private createPosition(position: IPositionAtWork): void {
-    this.positionAtWorkRepositoryService.createPosition(position).subscribe({
-      next: (createdPosition) => {
-        console.log('Position created:', createdPosition);
-        this.alerts
-          .open('Позиция успешно создана', { appearance: 'success' })
-          .subscribe();
-      },
-      error: (err) => {
-        console.error('Error creating position:', err);
-        this.handleError(err);
-      },
+
+  openCreateWorkerDialog(): void {
+    const worker: IWorker = {
+      workerId: 0,
+      positionId: 0,
+      surname: '',
+      name: '',
+      patronymic: '',
+      startDate: new TuiDay(2000, 1, 1),
+      endDate: null,
+      officeId: 0,
+      office: [],
+      position: []
+    };
+    this.workerDialog(worker).subscribe({
+      next: (data: IWorker) => this.handleWorkerData(data),
+      complete: () => console.info('Worker dialog closed'),
     });
   }
 
-  private createTypePosition(typePosition: ITypePosition): void {
-    this.typePositionRepositoryService.createTypePosition(typePosition).subscribe({
-      next: (createdTypePosition) => {
-        console.log('Type position created:', createdTypePosition);
-        this.alerts
-          .open('Тип позиции успешно создан', { appearance: 'success' })
-          .subscribe();
-      },
-      error: (err) => {
-        console.error('Error creating type position:', err);
-        this.handleError(err);
-      },
-    });
+  private handleWorkerData(data: IWorker): void {
+    this.alerts
+      .open('Работник успешно создан или обновлен', { appearance: 'success' })
+      .subscribe();
   }
 
-  private createWorkShift(workShift: IWorkShift): void {
-    this.workShiftRepositoryService.createWorkShift(workShift).subscribe({
-      next: (createdWorkShift) => {
-        console.log('Work shift created:', createdWorkShift);
-        this.alerts
-          .open('Рабочая смена успешно создана', { appearance: 'success' })
-          .subscribe();
-      },
-      error: (err) => {
-        console.error('Error creating work shift:', err);
-        this.handleError(err);
-      },
-    });
-  }
-
-  private createWorker(worker: IWorker): void {
-    this.workerRepositoryService.createWorker(worker).subscribe({
-      next: (createdWorker) => {
-        console.log('Worker created:', createdWorker);
-        this.alerts
-          .open('Работник успешно создан', { appearance: 'success' })
-          .subscribe();
-      },
-      error: (err) => {
-        console.error('Error creating worker:', err);
-        this.handleError(err);
-      },
-    });
-  }
-
-  private isOfficeNameExists(address: string): boolean {
-    return this.offices.some((office) => office.address === address);
-}
-
-
-  private isPositionNameExists(name: string): boolean {
-    return this.positionAtWorks.some((positionAtWork) => positionAtWork.name === name);
-  }
-
-  private isTypePositionNameExists(name: string): boolean {
-    return this.typePositions.some((typePosition) => typePosition.name === name);
-  }
-
-  private isWorkerNameExists(name: string): boolean {
-    return this.workers.some((worker) => worker.name === name);
-  }
-
-  private handleError(error: any): void {
-    const userFriendlyMessage = 'Произошла ошибка. Пожалуйста, попробуйте снова позже. 😊';
-    this.alerts.open(userFriendlyMessage, { appearance: 'negative' }).subscribe();
+  private handleError(message: string, error: any): void {
+    console.error(message, error);
+    this.alerts.open(message, { appearance: 'negative' }).subscribe();
   }
 }

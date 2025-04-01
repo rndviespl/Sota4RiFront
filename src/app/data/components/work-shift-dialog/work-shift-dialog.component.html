@@ -1,1 +1,50 @@
-<p>work-shift-dialog works!</p>
+<div class="dialog-container">
+    <form [formGroup]="workShiftForm">
+        <tui-input-date-time formControlName="startShift" [tuiTextfieldCleaner]="true">
+            Начало смены
+            <input placeholder="10.10.1998 01:22" tuiTextfieldLegacy />
+        </tui-input-date-time>
+        <br />
+        <tui-input-date-time formControlName="endShift" [tuiTextfieldCleaner]="true">
+            Окончание смены
+            <input placeholder="10.10.1998 01:22" tuiTextfieldLegacy />
+        </tui-input-date-time>
+        <br />
+        <tui-input-date-time formControlName="scheduledStartShift" [tuiTextfieldCleaner]="true">
+            Запланированное начало
+            <input placeholder="10.10.1998 01:22" tuiTextfieldLegacy />
+        </tui-input-date-time>
+        <br />
+        <tui-input-date-time formControlName="scheduledEndShift" [tuiTextfieldCleaner]="true">
+            Запланированное окончание
+            <input placeholder="10.10.1998 01:22" tuiTextfieldLegacy />
+        </tui-input-date-time>
+        <br />
+        <tui-input #descriptionInput tuiAutoFocus tuiTextfieldSize="m" maxlength="200"
+            formControlName="descriptionManualEntry">
+            Описание
+        </tui-input>
+        <br />
+        <label>
+            <input type="checkbox" formControlName="isCompleted" />
+            Завершена
+        </label>
+        <br />
+        <label>
+            <input type="checkbox" formControlName="isStarted" />
+            Начата
+        </label>
+        <br />
+        <p>
+            <button size="m" tuiButton type="button" [disabled]="!hasValue" (click)="submit($event)">
+                Отправить
+            </button>
+        </p>
+    </form>
+    <!-- <form [formGroup]="testForm">
+        <tui-input-date-time formControlName="testValue" [max]="max" [min]="min">
+            Choose date and time
+            <input placeholder="OCT 26 1985 01:22" tuiTextfieldLegacy />
+        </tui-input-date-time>
+    </form> -->
+</div>
