@@ -35,8 +35,9 @@
             Начата
         </label>
         <br />
-        <app-filter-by-input class="filter-input" [label]="'Поиск работника'" [controlName]="'workerId'"
-            [items]="workerNames" (searchQuery)="onWorkerSearch($event)"></app-filter-by-input>
+        <app-filter-by-input class="filter-input" [label]="'Поиск работника'" formControlName="workerId"
+            [items]="workerNames" (searchQuery)="onWorkerSearch($event)">
+        </app-filter-by-input>
         <br />
         <p>
             <button size="m" tuiButton type="button" [disabled]="!hasValue" (click)="submit($event)">

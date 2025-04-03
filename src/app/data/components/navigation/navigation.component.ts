@@ -135,26 +135,6 @@ export class NavigationComponent extends TuiPortals {
     this.toggleSidebar.emit();
   }
 
-  openCreateWorkShiftDialog(event: Event): void {
-    event.stopPropagation();
-    this.workShiftDialog(this.workShiftInfo).subscribe({
-      next: (data) => {
-        this.workShiftRepository.createWorkShift(data).subscribe({
-          next: (response) => {
-            console.log('Смена создана:', response);
-            this.workShiftInfo = data;
-            this.cd.markForCheck();
-          },
-          error: (error) => {
-            this.handleError('Ошибка при создании смены', error);
-          },
-        });
-      },
-      complete: () => console.info('Work shift dialog closed'),
-    });
-  }
-
-
   openCreateWorkerDialog(): void {
     const worker: IWorker = {
       workerId: 0,

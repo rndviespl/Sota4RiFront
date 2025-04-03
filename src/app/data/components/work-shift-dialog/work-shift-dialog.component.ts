@@ -10,6 +10,7 @@ import { WorkShiftRepositoryService } from '../../../repositories/work-shift-rep
 import { WorkerRepositoryService } from '../../../repositories/worker-repository.service';
 import { IWorker } from '../../../interfaces/i-worker';
 import { FilterByInputComponent } from '../filter-by-input/filter-by-input.component';
+import { WorkerSelectionService } from '../../../services/worker-selection.service';
 
 @Component({
   selector: 'app-work-shift-dialog',
@@ -37,23 +38,25 @@ export class WorkShiftDialogComponent implements OnInit {
   private readonly dialogs = inject(TuiDialogService);
   private readonly workShiftRepository = inject(WorkShiftRepositoryService);
   private readonly workerRepository = inject(WorkerRepositoryService);
+  private readonly workerSelectionService = inject(WorkerSelectionService);
 
   public readonly context = injectContext<TuiDialogContext<IWorkShift, IWorkShift>>();
 
   protected readonly workShiftForm = new FormGroup({
-    startShift: new FormControl([new TuiDay(2017, 2, 15), new TuiTime(12, 30)]),
-    endShift: new FormControl([new TuiDay(2017, 2, 15), new TuiTime(12, 30)]),
-    scheduledStartShift: new FormControl([new TuiDay(2017, 2, 15), new TuiTime(12, 30)]),
-    scheduledEndShift: new FormControl([new TuiDay(2017, 2, 15), new TuiTime(12, 30)]),
+    startShift: new FormControl([this.getCurrentTuiDay(), new TuiTime(9, 0)]),
+    endShift: new FormControl([this.getCurrentTuiDay(), new TuiTime(18, 0)]),
+    scheduledStartShift: new FormControl([this.getCurrentTuiDay(), new TuiTime(9, 0)]),
+    scheduledEndShift: new FormControl([this.getCurrentTuiDay(), new TuiTime(18, 0)]),
     descriptionManualEntry: new FormControl(''),
     isCompleted: new FormControl(false),
     isStarted: new FormControl(false),
-    workerId: new FormControl<number | null>(null, Validators.required),
+    workerId: new FormControl<number | null>(null),
   });
 
   workerNames: string[] = [];
   filteredWorkerNames: string[] = [];
   workers: IWorker[] = [];
+  workerNameToIdMap: Map<string, number> = new Map();
   searchQueryActive = false;
 
   protected get hasValue(): boolean {
@@ -65,18 +68,30 @@ export class WorkShiftDialogComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    console.log(this.workShiftForm);
     this.loadWorkers();
   }
 
   private loadWorkers(): void {
     this.workerRepository.getAllWorkers().subscribe({
       next: (workers) => {
+        console.log('Loaded Workers:', workers); // Log all loaded workers
+
         this.workers = workers;
         this.workerNames = workers.map(worker => `${worker.surname} ${worker.name} ${worker.patronymic}`);
+        console.log('Worker Names:', this.workerNames); // Log the generated worker names
+
         this.filteredWorkerNames = this.workerNames;
+
+        // Create a map of worker names to IDs
+        this.workerNames.forEach((name, index) => {
+          this.workerNameToIdMap.set(name, workers[index].workerId);
+        });
+
+        console.log('Worker Name to ID Map:', this.workerNameToIdMap); // Log the map of names to IDs
       },
       error: (error) => {
-        console.error('Error loading workers:', error);
+        console.error('Error loading workers:', error); // Log any errors that occur
       }
     });
   }
@@ -86,31 +101,43 @@ export class WorkShiftDialogComponent implements OnInit {
       event.preventDefault();
     }
     if (this.hasValue) {
-      const workShiftData = this.workShiftForm.value;
+      let workShiftData = this.workShiftForm.value;
 
-      // Логирование данных перед отправкой
+      // Logging data before sending
       console.log('Form Data:', workShiftData);
 
-      // Создаем новый объект с отформатированными датами
+      // Check and replace workerId if it's a string or undefined
+      workShiftData.workerId = this.resolveWorkerId(workShiftData.workerId);
+
+      // Create a new object with formatted dates
       const formattedWorkShiftData = {
         ...workShiftData,
         startShift: this.isValidDateArray(workShiftData.startShift) ? this.formatDate(workShiftData.startShift) : null,
         endShift: this.isValidDateArray(workShiftData.endShift) ? this.formatDate(workShiftData.endShift) : null,
         scheduledStartShift: this.isValidDateArray(workShiftData.scheduledStartShift) ? this.formatDate(workShiftData.scheduledStartShift) : null,
         scheduledEndShift: this.isValidDateArray(workShiftData.scheduledEndShift) ? this.formatDate(workShiftData.scheduledEndShift) : null,
-        workerId: workShiftData.workerId || null, // Убедитесь, что workerId не undefined
+        workerId: workShiftData.workerId, // Ensure workerId is a number
       };
 
-      // Логирование отформатированных данных
-      console.log('Formatted Data:', formattedWorkShiftData);
+      // Additional logging to verify the formatted data
+      console.log('Formatted Data to be sent:', JSON.stringify(formattedWorkShiftData, null, 2));
+      console.log('Worker ID Type:', typeof formattedWorkShiftData.workerId); // Should be 'number'
 
       if (this.data.workShiftId) {
         this.updateWorkShift(formattedWorkShiftData);
       } else {
         this.createWorkShiftFunc(formattedWorkShiftData);
       }
+    } else {
+      console.error('Worker ID is required.');
     }
   }
+
+  private getCurrentTuiDay(): TuiDay {
+    const now = new Date();
+    return new TuiDay(now.getFullYear(), now.getMonth() + 1, now.getDate());
+  }
+
 
   private isValidDateArray(dateArray: any): dateArray is [TuiDay, TuiTime] {
     return Array.isArray(dateArray) && dateArray.length === 2 && dateArray[0] instanceof TuiDay && dateArray[1] instanceof TuiTime;
@@ -167,7 +194,7 @@ export class WorkShiftDialogComponent implements OnInit {
   }
 
   onWorkerSearch(query: string): void {
-    // Обработка поиска работника по имени
+    // Handle worker search by name
     this.filteredWorkerNames = this.workerNames.filter(name =>
       name.toLowerCase().includes(query.toLowerCase())
     );
@@ -175,16 +202,31 @@ export class WorkShiftDialogComponent implements OnInit {
   }
 
   onWorkerSelected(workerName: string): void {
-    // Найти workerId по имени
-    const selectedWorker = this.workers.find(worker =>
-      `${worker.surname} ${worker.name} ${worker.patronymic}` === workerName
-    );
-
-    if (selectedWorker) {
-      this.workShiftForm.get('workerId')?.setValue(selectedWorker.workerId);
-      console.log('Selected Worker ID:', selectedWorker.workerId);
+    // Retrieve the worker ID using the map
+    const workerId = this.workerNameToIdMap.get(workerName);
+    if (workerId !== undefined) {
+      // Set the worker ID in the form
+      this.workShiftForm.get('workerId')?.setValue(workerId);
+      console.log('Selected Worker ID:', workerId); // Log the selected worker ID
     } else {
-      console.error('Worker not found:', workerName);
+      console.error('Worker not found:', workerName); // Log an error if the worker is not found
     }
+  }
+
+  private resolveWorkerId(workerId: number | string | null | undefined): number | null {
+    if (workerId === undefined) {
+      console.error('Worker ID is undefined.');
+      return null;
+    }
+    if (typeof workerId === 'string') {
+      const resolvedId = this.workerNameToIdMap.get(workerId);
+      if (resolvedId !== undefined) {
+        return resolvedId;
+      } else {
+        console.error('Worker ID not found for name:', workerId);
+        return null;
+      }
+    }
+    return workerId;
   }
 }

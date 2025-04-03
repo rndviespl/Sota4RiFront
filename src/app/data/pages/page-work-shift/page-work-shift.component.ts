@@ -31,7 +31,7 @@ export class PageWorkShiftComponent implements OnInit, OnDestroy {
 
   constructor(
     private workShiftRepository: WorkShiftRepositoryService,
-    private route: ActivatedRoute // добавляем ActivatedRoute
+    private route: ActivatedRoute 
   ) { }
   private readonly workShiftDialog = tuiDialog(WorkShiftDialogComponent, {
     dismissible: true,
@@ -77,11 +77,10 @@ export class PageWorkShiftComponent implements OnInit, OnDestroy {
     this.workShiftDialog({ ...this.workShiftInfo }).subscribe({
       next: (data) => {
         console.log('Creating work shift with data:', JSON.stringify(data, null, 2));
-
       },
       complete: () => {
         console.info('Work shift dialog closed');
-        this.loadWorkShifts(); // Reload work shifts after creation  
+        this.loadWorkShifts(); // Reload work shifts after creation
       }
     });
   }
