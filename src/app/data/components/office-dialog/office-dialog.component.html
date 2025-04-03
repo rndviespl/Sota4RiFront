@@ -1,1 +1,26 @@
-<p>office-dialog works!</p>
+<div class="dialog-container">
+    <form [formGroup]="officeForm">
+      <tui-input #addressInput tuiAutoFocus tuiTextfieldSize="m" maxlength="200" formControlName="address">
+        Адрес
+      </tui-input>
+      <br />
+      <tui-input tuiTextfieldSize="m" maxlength="100" formControlName="town">
+        Город
+      </tui-input>
+      <br />
+      <tui-input tuiTextfieldSize="m" maxlength="50" formControlName="officeNum">
+        Номер офиса
+      </tui-input>
+      <br />
+      <tui-input tuiTextfieldSize="m" type="number" formControlName="workersCount">
+        Количество работников
+      </tui-input>
+      <br />
+      <p>
+        <button size="m" tuiButton type="button" [disabled]="!hasValue" (click)="submit($event)">
+          Отправить
+        </button>
+      </p>
+    </form>
+  </div>
+  

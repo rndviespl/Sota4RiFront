@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, Input } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { OfficeRepositoryService } from '../../../repositories/office-repository.service';
 import { CommonModule } from '@angular/common';
@@ -6,6 +6,9 @@ import { CardOfficeComponent } from '../../components/card-office/card-office.co
 import { RouterModule } from '@angular/router';
 import { IOffice } from '../../../interfaces/office';
 import { NavigationComponent } from '../../components/navigation/navigation.component';
+import { HeaderComponent } from '../../components/header/header.component';
+import { OfficeDialogComponent } from '../../components/office-dialog/office-dialog.component';
+import { tuiDialog } from '@taiga-ui/core';
 
 @Component({
   selector: 'app-page-office',
@@ -13,21 +16,27 @@ import { NavigationComponent } from '../../components/navigation/navigation.comp
     CommonModule,
     CardOfficeComponent,
     RouterModule,
-    NavigationComponent
+    NavigationComponent,
+    HeaderComponent,
+    OfficeDialogComponent
   ],
   templateUrl: './page-office.component.html',
   styleUrls: ['./page-office.component.css'],
 })
 export class PageOfficeComponent implements OnInit, OnDestroy {
+  @Input() officeInfo!: IOffice;
   offices: IOffice[] = [];
-  officeNames: string[] = [];
   private sub: Subscription | null = null;
   public isSidebarCollapsed = false;
 
-  constructor(private officeRepository: OfficeRepositoryService) {}
+  private readonly officeDialog = tuiDialog(OfficeDialogComponent, {
+    dismissible: true,
+    label: 'Создать офис',
+  });
+
+  constructor(private officeRepository: OfficeRepositoryService) { }
 
   ngOnInit(): void {
-    console.log('Component initialized');
     this.loadOffices();
   }
 
@@ -36,21 +45,34 @@ export class PageOfficeComponent implements OnInit, OnDestroy {
   }
 
   private loadOffices(): void {
-    console.log('Loading offices...');
     this.sub = this.officeRepository.getAllOffices().subscribe({
       next: (officeList: IOffice[]) => {
-        console.log('Offices loaded:', officeList);
-        this.offices = officeList; // Сохраняем загруженные офисы
-        this.officeNames = officeList
-          .map(office => office.officeNum) // Получаем массив officeNum
-          .filter((num): num is string => num !== undefined); // Фильтруем только строки
+        this.offices = officeList;
       },
       error: (error) => {
         console.error('Error loading offices:', error);
       }
     });
   }
+
   toggleSidebar(): void {
     this.isSidebarCollapsed = !this.isSidebarCollapsed;
   }
-}  
+
+  openCreateOfficeDialog(): void {
+    this.officeDialog({ ...this.officeInfo }).subscribe({
+      next: (data) => {
+        console.log('Creating office with data:', JSON.stringify(data, null, 2));
+      },
+      complete: () => {
+        this.loadOffices();
+        console.info('Office dialog closed');
+      }
+    });
+  }
+
+  onOfficeSelected(office: IOffice): void {
+    // Handle office selection if needed
+    console.log('Office selected:', office);
+  }
+}

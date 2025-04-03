@@ -1,15 +1,15 @@
 <div class="layout-container" [ngClass]="{'aside-collapsed': isSidebarCollapsed}">
     <app-navigation (toggleSidebar)="toggleSidebar()"></app-navigation>
     <div class="content-container">
+        <app-header [buttonText]="'Добавить офис'" (buttonClick)="openCreateOfficeDialog()"></app-header>
         <div class="container">
             <div *ngIf="offices.length === 0">
                 <h1>Офисов не найдено.</h1>
             </div>
-            <p>
-            </p>
             <div class="grid">
-                <div *ngFor="let office of offices" class="card" tuiAppearance="floating" tuiCardLarge>
-                    <app-card-office [officeInfo]="office"></app-card-office>
+                <div *ngFor="let office of offices" class="card">
+                    <app-card-office [officeInfo]="office"
+                        (officeSelected)="onOfficeSelected($event)"></app-card-office>
                 </div>
             </div>
         </div>

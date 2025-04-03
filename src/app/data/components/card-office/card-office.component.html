@@ -1,10 +1,12 @@
 <div class="office-card" (click)="onSelectOffice()">
-    <div class="office-header">
-      <h3>{{ officeInfo.town || "N/A" }}</h3>
-      <div class="office-actions">
-      </div>
+  <div class="office-header">
+    <h3>{{ officeInfo.town || "N/A" }}</h3>
+    <div class="office-actions">
+      <tui-icon icon="@tui.settings" [style.font-size.rem]="1.5" (click)="openEditOfficeDialog($event)"></tui-icon>
+      <tui-icon icon="@tui.trash" [style.font-size.rem]="1.5" (click)="onDeleteOffice($event)"></tui-icon>
     </div>
-    <p>{{ officeInfo.address }}</p>
-    <p>Office Number: {{ officeInfo.officeNum || "N/A" }}</p>
-    <p>Workers Count: {{ officeInfo.workersCount || 0 }}</p>
   </div>
+  <p>{{ officeInfo.address }}</p>
+  <p>Office Number: {{ officeInfo.officeNum || "N/A" }}</p>
+  <p>Workers Count: {{ officeInfo.workersCount || 0 }}</p>
+</div>
