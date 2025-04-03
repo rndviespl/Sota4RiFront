@@ -1,1 +1,24 @@
-<p>position-dialog works!</p>
+<form [formGroup]="positionForm" (ngSubmit)="submit()">
+    <tui-input formControlName="name" tuiTextfield>
+      Название должности
+    </tui-input>
+    <br />
+    <app-filter-by-input
+      class="filter-input"
+      [label]="'Выберите тип должности'"
+      formControlName="typeId"
+      [items]="typePositionNames"
+      (searchQuery)="onTypePositionSearch($event)">
+    </app-filter-by-input>
+    <br />
+    <tui-input formControlName="salaryPerMonth" tuiTextfield>
+      Зарплата в месяц
+    </tui-input>
+    <br />
+    <p>
+      <button size="m" tuiButton type="submit" [disabled]="!positionForm.valid">
+        Сохранить
+      </button>
+    </p>
+  </form>
+  

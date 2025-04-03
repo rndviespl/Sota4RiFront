@@ -1,16 +1,16 @@
 <div class="layout-container" [ngClass]="{'aside-collapsed': isSidebarCollapsed}">
-    <app-navigation (toggleSidebar)="toggleSidebar()"></app-navigation>
-    <div class="content-container">
-      <div class="container">
-        <div *ngIf="positions.length === 0">
-          <h1>No positions found.</h1>
-        </div>
-        <div class="grid">
-          <div *ngFor="let position of positions" class="card">
-            <app-card-position [positionInfo]="position"></app-card-position>
-          </div>
+  <app-navigation (toggleSidebar)="toggleSidebar()"></app-navigation>
+  <div class="content-container">
+    <app-header [buttonText]="'Добавить должность'" (buttonClick)="openCreatePositionDialog()"></app-header>
+    <div class="container">
+      <div *ngIf="positions.length === 0">
+        <h1>No positions found.</h1>
+      </div>
+      <div class="grid">
+        <div *ngFor="let position of positions" class="card">
+          <app-card-position [positionInfo]="position"></app-card-position>
         </div>
       </div>
     </div>
   </div>
-  
+</div>
