@@ -69,7 +69,6 @@ import { WorkerRepositoryService } from '../../../repositories/worker-repository
   ],
 })
 export class NavigationComponent extends TuiPortals {
-  @Input() workShiftInfo!: IWorkShift;
   @Output() toggleSidebar = new EventEmitter<void>();
   protected open = true;
   public menuStates = {
@@ -87,40 +86,8 @@ export class NavigationComponent extends TuiPortals {
   public isSidebarCollapsed = false;
   location: Location;
 
-  private readonly officeDialog = tuiDialog(OfficeDialogComponent, {
-    dismissible: true,
-    label: 'Создать офис',
-  });
-
-  private readonly positionDialog = tuiDialog(PositionDialogComponent, {
-    dismissible: true,
-    label: 'Создать позицию',
-  });
-
-  private readonly typePositionDialog = tuiDialog(TypePositionDialogComponent, {
-    dismissible: true,
-    label: 'Создать тип позиции',
-  });
-
-  private readonly workShiftDialog = tuiDialog(WorkShiftDialogComponent, {
-    dismissible: true,
-    label: 'Создать рабочую смену',
-  });
-
-  private readonly workerDialog = tuiDialog(WorkerDialogComponent, {
-    dismissible: true,
-    label: 'Создать работника',
-  });
-
   constructor(
     location: Location,
-    private officeRepository: OfficeRepositoryService,
-    private positionAtWorkRepository: PositionAtWorkRepositoryService,
-    private typePositionRepository: TypePositionRepositoryService,
-    private workShiftRepository: WorkShiftRepositoryService,
-    private workerRepository: WorkerRepositoryService,
-    private alerts: TuiAlertService,
-    private cd: ChangeDetectorRef
   ) {
     super();
     this.location = location;
@@ -133,35 +100,5 @@ export class NavigationComponent extends TuiPortals {
   handleToggle(): void {
     this.isSidebarCollapsed = !this.isSidebarCollapsed;
     this.toggleSidebar.emit();
-  }
-
-  openCreateWorkerDialog(): void {
-    const worker: IWorker = {
-      workerId: 0,
-      positionId: 0,
-      surname: '',
-      name: '',
-      patronymic: '',
-      startDate: new TuiDay(2000, 1, 1),
-      endDate: null,
-      officeId: 0,
-      office: [],
-      position: []
-    };
-    this.workerDialog(worker).subscribe({
-      next: (data: IWorker) => this.handleWorkerData(data),
-      complete: () => console.info('Worker dialog closed'),
-    });
-  }
-
-  private handleWorkerData(data: IWorker): void {
-    this.alerts
-      .open('Работник успешно создан или обновлен', { appearance: 'success' })
-      .subscribe();
-  }
-
-  private handleError(message: string, error: any): void {
-    console.error(message, error);
-    this.alerts.open(message, { appearance: 'negative' }).subscribe();
   }
 }
