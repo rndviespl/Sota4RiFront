@@ -1,6 +1,7 @@
 <div class="layout-container" [ngClass]="{'aside-collapsed': isSidebarCollapsed}">
   <app-navigation (toggleSidebar)="toggleSidebar()"></app-navigation>
   <div class="content-container">
+    <app-header [buttonText]="'Добавить работника'" (buttonClick)="openCreateWorkerDialog()"></app-header>
     <div class="container">
       <div *ngIf="workers.length === 0">
         <h1>Работников не найдено.</h1>

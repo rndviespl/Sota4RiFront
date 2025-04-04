@@ -1,6 +1,7 @@
 import { Component, Input, Output, EventEmitter, ChangeDetectorRef } from '@angular/core';
 import { IWorker } from '../../../interfaces/i-worker';
 import { CommonModule, DatePipe } from '@angular/common';
+import {TuiDocCode} from '@taiga-ui/addon-doc';
 import { Router, RouterModule } from '@angular/router';
 import { WorkerRepositoryService } from '../../../repositories/worker-repository.service';
 import { TuiDialogService, TuiAlertService, tuiDialog, TuiIcon } from '@taiga-ui/core';
@@ -16,7 +17,8 @@ import { IPositionAtWork } from '../../../interfaces/position-at-work';
     RouterModule,
     WorkerDialogComponent,
     IconTrashComponent,
-    TuiIcon
+    TuiIcon,
+    TuiDocCode
   ],
   templateUrl: './card-worker.component.html',
   styleUrls: ['./card-worker.component.css',

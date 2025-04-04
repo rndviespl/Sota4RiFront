@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, Input } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { WorkerRepositoryService } from '../../../repositories/worker-repository.service';
 import { CommonModule } from '@angular/common';
@@ -10,6 +10,9 @@ import { OfficeRepositoryService } from '../../../repositories/office-repository
 import { PositionAtWorkRepositoryService } from '../../../repositories/position-at-work-repository.service';
 import { IPositionAtWork } from '../../../interfaces/position-at-work';
 import { IOffice } from '../../../interfaces/office';
+import { TuiAlertService, tuiDialog } from '@taiga-ui/core';
+import { WorkerDialogComponent } from '../../components/worker-dialog/worker-dialog.component';
+import { HeaderComponent } from '../../components/header/header.component';
 
 @Component({
   selector: 'app-page-worker',
@@ -17,22 +20,30 @@ import { IOffice } from '../../../interfaces/office';
     CommonModule,
     CardWorkerComponent,
     RouterModule,
-    NavigationComponent
+    NavigationComponent,
+    HeaderComponent
   ],
   templateUrl: './page-worker.component.html',
   styleUrls: ['./page-worker.component.css'],
 })
 export class PageWorkerComponent implements OnInit, OnDestroy {
+  @Input() workerInfo!: IWorker;
   workers: IWorker[] = [];
   offices: IOffice[] = [];
   positions: IPositionAtWork[] = [];
   private sub: Subscription | null = null;
   public isSidebarCollapsed = false;
+  
+private readonly workerDialog = tuiDialog(WorkerDialogComponent, {
+    dismissible: true,
+    label: 'Создать работника',
+  });
 
   constructor(
     private workerRepository: WorkerRepositoryService,
     private officeRepository: OfficeRepositoryService,
-    private positionRepository: PositionAtWorkRepositoryService
+    private positionRepository: PositionAtWorkRepositoryService,
+    private alerts: TuiAlertService,
   ) {}
   ngOnInit(): void {
     console.log('Component initialized');
@@ -96,4 +107,28 @@ export class PageWorkerComponent implements OnInit, OnDestroy {
     return position ? position : { positionId: -1, name: 'Unknown Position' }; // Provide a default value for positionId
   }
     
+
+
+
+  openCreateWorkerDialog(): void {
+      this.workerDialog({...this.workerInfo}).subscribe({
+        next: (data) =>{
+          this.handleWorkerData;
+          console.log('Creating office with data:', JSON.stringify(data, null, 2));
+        }, 
+        complete: () => console.info('Worker dialog closed'),
+        error:()=> this.handleError
+      });
+    }
+  
+    private handleWorkerData(data: IWorker): void {
+      this.alerts
+        .open('Работник успешно создан', { appearance: 'success' })
+        .subscribe();
+    }
+  
+    private handleError(message: string, error: any): void {
+      console.error(message, error);
+      this.alerts.open(message, { appearance: 'negative' }).subscribe();
+    }
 }
