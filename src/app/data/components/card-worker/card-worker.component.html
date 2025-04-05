@@ -3,6 +3,7 @@
     <h3>{{ workerInfo.surname }} {{ workerInfo.name }} {{ workerInfo.patronymic }}</h3>
     <div class="icons">
       <tui-icon icon="@tui.search" (click)="onSelectWorker()"/>
+      <tui-icon icon="@tui.user"  (click)="showWorkersAttendance()"></tui-icon>
       <tui-icon icon="@tui.settings" [style.font-size.rem]="1.5" (click)="openEditDialog()" />
       <app-icon-trash [item]="workerInfo" (responseAlert)="onDeleteConfirmed()"></app-icon-trash>
     </div>

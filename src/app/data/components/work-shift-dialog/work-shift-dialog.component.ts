@@ -51,7 +51,7 @@ export class WorkShiftDialogComponent implements OnInit {
     isCompleted: new FormControl(false),
     isStarted: new FormControl(false),
     workerId: new FormControl<number | null>(null),
-  });
+});
 
   workerNames: string[] = [];
   filteredWorkerNames: string[] = [];
@@ -75,23 +75,18 @@ export class WorkShiftDialogComponent implements OnInit {
   private loadWorkers(): void {
     this.workerRepository.getAllWorkers().subscribe({
       next: (workers) => {
-        console.log('Loaded Workers:', workers); // Log all loaded workers
-
+        console.log('Loaded Workers:', workers); 
         this.workers = workers;
         this.workerNames = workers.map(worker => `${worker.surname} ${worker.name} ${worker.patronymic}`);
-        console.log('Worker Names:', this.workerNames); // Log the generated worker names
-
+        console.log('Worker Names:', this.workerNames); 
         this.filteredWorkerNames = this.workerNames;
-
-        // Create a map of worker names to IDs
         this.workerNames.forEach((name, index) => {
           this.workerNameToIdMap.set(name, workers[index].workerId);
         });
-
-        console.log('Worker Name to ID Map:', this.workerNameToIdMap); // Log the map of names to IDs
+        console.log('Worker Name to ID Map:', this.workerNameToIdMap); 
       },
       error: (error) => {
-        console.error('Error loading workers:', error); // Log any errors that occur
+        console.error('Error loading workers:', error); 
       }
     });
   }
@@ -102,9 +97,7 @@ export class WorkShiftDialogComponent implements OnInit {
     }
     if (this.hasValue) {
       let workShiftData = this.workShiftForm.value;
-
-      // Logging data before sending
-      console.log('Form Data:', workShiftData);
+      console.log('Form Data:', workShiftData); // Log the form data
 
       // Check and replace workerId if it's a string or undefined
       workShiftData.workerId = this.resolveWorkerId(workShiftData.workerId);
@@ -138,7 +131,6 @@ export class WorkShiftDialogComponent implements OnInit {
     return new TuiDay(now.getFullYear(), now.getMonth() + 1, now.getDate());
   }
 
-
   private isValidDateArray(dateArray: any): dateArray is [TuiDay, TuiTime] {
     return Array.isArray(dateArray) && dateArray.length === 2 && dateArray[0] instanceof TuiDay && dateArray[1] instanceof TuiTime;
   }
@@ -146,7 +138,9 @@ export class WorkShiftDialogComponent implements OnInit {
   private formatDate(date: [TuiDay, TuiTime]): string {
     const day = date[0];
     const time = date[1];
-    return `${day.year}-${String(day.month).padStart(2, '0')}-${String(day.day).padStart(2, '0')}T${String(time.hours).padStart(2, '0')}:${String(time.minutes).padStart(2, '0')}:00`;
+    const formattedDate = `${day.year}-${String(day.month).padStart(2, '0')}-${String(day.day).padStart(2, '0')}T${String(time.hours).padStart(2, '0')}:${String(time.minutes).padStart(2, '0')}:00`;
+    console.log('Formatted Date:', formattedDate); // Log the formatted date string
+    return formattedDate;
   }
 
   private createWorkShiftFunc(workShiftData: any): void {

@@ -8,7 +8,8 @@ import { RouterModule, RouterOutlet } from '@angular/router';
     RouterOutlet, 
     TuiRoot, 
     RouterModule,
-  ],
+      TuiRoot
+],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
 })

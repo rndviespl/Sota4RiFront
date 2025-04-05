@@ -24,7 +24,9 @@ export class WorkShiftRepositoryService {
   getWorkShiftsByWorkerId(workerId: number, pageNumber: number, pageSize: number): Observable<any> {
     return this.workShiftService.getWorkShiftsByWorkerId(workerId, pageNumber, pageSize);
   }
-  
+  getWorkShiftsByWorkersAttendanceId(workerId: number, pageNumber: number, pageSize: number): Observable<any> {
+    return this.workShiftService.getWorkShiftsByWorkerId(workerId, pageNumber, pageSize);
+  }
   createWorkShift(workShift: IWorkShift): Observable<IWorkShift> {
     return this.workShiftService.createWorkShift(workShift);
   }

@@ -8,7 +8,7 @@ import { IWorkShift } from '../interfaces/work-shift';
 })
 export class WorkShiftService {
   private baseUrl = `${window.location.origin}/api/WorkShift`;
-
+  private baseUrl2 = `${window.location.origin}/api/WorkerAttendance`;
   constructor(private http: HttpClient) {}
 
   getAllWorkShifts(): Observable<IWorkShift[]> {
@@ -29,6 +29,14 @@ export class WorkShiftService {
       .set('pageSize', pageSize.toString());
 
     return this.http.get<any>(`${this.baseUrl}/worker/${workerId}`, { params });
+  }
+
+  getWorkShiftsByWorkersAttendanceId(workerId: number, pageNumber: number, pageSize: number): Observable<any> {
+    let params = new HttpParams()
+      .set('pageNumber', pageNumber.toString())
+      .set('pageSize', pageSize.toString());
+
+    return this.http.get<any>(`${this.baseUrl2}/worker/${workerId}`, { params });
   }
   
   createWorkShift(workShift: IWorkShift): Observable<IWorkShift> {

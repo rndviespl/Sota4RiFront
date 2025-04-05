@@ -5,6 +5,7 @@ import { PagePositionComponent } from './data/pages/page-position/page-position.
 import { PageWorkerComponent } from './data/pages/page-worker/page-worker.component';
 import { PageWorkShiftComponent } from './data/pages/page-work-shift/page-work-shift.component';
 import { PageTypePositionComponent } from './data/pages/page-type-position/page-type-position.component';
+import { PageWorkersAttendanceComponent } from './data/pages/page-workers-attendance/page-workers-attendance.component';
 
 export const routes: Routes = [
     {
@@ -42,4 +43,9 @@ export const routes: Routes = [
         component: PageWorkerComponent,
         title: 'Работники'
     },
+    {
+        path:'WorkerAttendance/:workerId',
+        component: PageWorkersAttendanceComponent,
+        title:'успеваемость работника'
+    }
 ];
