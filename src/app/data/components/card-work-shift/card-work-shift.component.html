@@ -11,7 +11,7 @@
   <p>Окончание: {{ workShiftInfo.endShift | date:'short' }}</p>
   <p>Запланированное начало: {{ workShiftInfo.scheduledStartShift | date:'short' }}</p>
   <p>Запланированное окончание: {{ workShiftInfo.scheduledEndShift | date:'short' }}</p>
-  <p>Статус: {{ workShiftInfo.isCompleted ? 'Была завершена' : 'Была не завершена' }}</p>
-  <p>Статус начала: {{ workShiftInfo.isStarted ? 'Была начата' : 'Была не начата' }}</p>
+  <p>Статус на начало рабочего дня: {{ workShiftInfo.isStarted ? 'работник прибыл' : 'работник не дошел' }} <br>
+    Статус на конец рабочего дня: {{ workShiftInfo.isCompleted ? 'работник ушел' : 'работник недосидел' }}</p>
   <p *ngIf="workShiftInfo.descriptionManualEntry">Описание: {{ workShiftInfo.descriptionManualEntry }}</p>
 </div>

@@ -51,7 +51,7 @@ export class WorkShiftDialogComponent implements OnInit {
     isCompleted: new FormControl(false),
     isStarted: new FormControl(false),
     workerId: new FormControl<number | null>(null),
-});
+  });
 
   workerNames: string[] = [];
   filteredWorkerNames: string[] = [];
@@ -75,18 +75,18 @@ export class WorkShiftDialogComponent implements OnInit {
   private loadWorkers(): void {
     this.workerRepository.getAllWorkers().subscribe({
       next: (workers) => {
-        console.log('Loaded Workers:', workers); 
+        console.log('Loaded Workers:', workers);
         this.workers = workers;
         this.workerNames = workers.map(worker => `${worker.surname} ${worker.name} ${worker.patronymic}`);
-        console.log('Worker Names:', this.workerNames); 
+        console.log('Worker Names:', this.workerNames);
         this.filteredWorkerNames = this.workerNames;
         this.workerNames.forEach((name, index) => {
           this.workerNameToIdMap.set(name, workers[index].workerId);
         });
-        console.log('Worker Name to ID Map:', this.workerNameToIdMap); 
+        console.log('Worker Name to ID Map:', this.workerNameToIdMap);
       },
       error: (error) => {
-        console.error('Error loading workers:', error); 
+        console.error('Error loading workers:', error);
       }
     });
   }
@@ -115,6 +115,14 @@ export class WorkShiftDialogComponent implements OnInit {
       // Additional logging to verify the formatted data
       console.log('Formatted Data to be sent:', JSON.stringify(formattedWorkShiftData, null, 2));
       console.log('Worker ID Type:', typeof formattedWorkShiftData.workerId); // Should be 'number'
+
+      // Check if the shift is marked as completed or started
+      if (formattedWorkShiftData.isCompleted) {
+        this.endWorkShift();
+      }
+      if (formattedWorkShiftData.isStarted) {
+        this.markWorkShiftAsStarted();
+      }
 
       if (this.data.workShiftId) {
         this.updateWorkShift(formattedWorkShiftData);
@@ -222,5 +230,79 @@ export class WorkShiftDialogComponent implements OnInit {
       }
     }
     return workerId;
+  }
+
+  toggleWorkShiftCompletion(event: Event): void {
+    const isCompleted = (event.target as HTMLInputElement).checked;
+    if (isCompleted) {
+      this.endWorkShift();
+    } else {
+      this.startWorkShift();
+    }
+  }
+
+  toggleWorkShiftStart(event: Event): void {
+    const isStarted = (event.target as HTMLInputElement).checked;
+    if (isStarted) {
+      this.markWorkShiftAsStarted();
+    } else {
+      this.markWorkShiftAsNotStarted();
+    }
+  }
+
+  startWorkShift(): void {
+    if (this.data.workShiftId) {
+      this.workShiftRepository.startWorkShift(this.data.workShiftId).subscribe({
+        next: () => {
+          this.showSuccess('Смена успешно начата.');
+          this.workShiftForm.get('isStarted')?.setValue(true);
+        },
+        error: () => {
+          this.showError('Ошибка при начале смены.');
+        },
+      });
+    }
+  }
+
+  endWorkShift(): void {
+    if (this.data.workShiftId) {
+      this.workShiftRepository.endWorkShift(this.data.workShiftId).subscribe({
+        next: () => {
+          this.showSuccess('Смена успешно завершена.');
+          this.workShiftForm.get('isCompleted')?.setValue(true);
+        },
+        error: () => {
+          this.showError('Ошибка при завершении смены.');
+        },
+      });
+    }
+  }
+
+  markWorkShiftAsStarted(): void {
+    if (this.data.workShiftId) {
+      this.workShiftRepository.markWorkShiftAsStarted(this.data.workShiftId).subscribe({
+        next: () => {
+          this.showSuccess('Смена успешно отмечена как начатая.');
+          this.workShiftForm.get('isStarted')?.setValue(true);
+        },
+        error: () => {
+          this.showError('Ошибка при отметке смены как начатой.');
+        },
+      });
+    }
+  }
+
+  markWorkShiftAsNotStarted(): void {
+    if (this.data.workShiftId) {
+      this.workShiftRepository.markWorkShiftAsNotStarted(this.data.workShiftId).subscribe({
+        next: () => {
+          this.showSuccess('Смена успешно отмечена как не начатая.');
+          this.workShiftForm.get('isStarted')?.setValue(false);
+        },
+        error: () => {
+          this.showError('Ошибка при отметке смены как не начатой.');
+        },
+      });
+    }
   }
 }
