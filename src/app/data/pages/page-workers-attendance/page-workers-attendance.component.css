@@ -19,15 +19,26 @@
     margin: 10px 0;
 }
 
-.attendance-summary tui-progress {
+.attendance-summary .progress-bar {
+    height: 20px;
+    background-color: #e0e0e0;
+    border-radius: 5px;
+    overflow: hidden;
     margin: 20px 0;
 }
 
-.attendance-summary tui-accordion {
+.attendance-summary .progress-bar div {
+    height: 100%;
+    background-color: #0056a6;
+    width: 0;
+    border-radius: 5px;
+}
+
+.attendance-summary .accordion {
     margin-top: 20px;
 }
 
-.attendance-summary button[tuiAccordion] {
+.attendance-summary .accordion-button {
     background-color: #0056a6;
     color: white;
     border: none;
@@ -38,34 +49,40 @@
     transition: background-color 0.3s;
     width: 100%;
     text-align: left;
+    margin-bottom: 5px;
 }
 
-.attendance-summary button[tuiAccordion]:hover {
+.attendance-summary .accordion-button:hover {
     background-color: #004080;
 }
 
-.attendance-summary tui-expand {
+.attendance-summary .accordion-content {
     padding: 10px 0;
+    display: none; /* Hide content by default */
 }
 
-.attendance-summary tui-table {
+.attendance-summary .accordion-content.active {
+    display: block; /* Show content when active */
+}
+
+.attendance-summary .table {
     width: 100%;
     border-collapse: collapse;
 }
 
-.attendance-summary tui-th,
-.attendance-summary tui-td {
+.attendance-summary th,
+.attendance-summary td {
     padding: 10px;
     text-align: left;
     border-bottom: 1px solid #ddd;
 }
 
-.attendance-summary tui-th {
+.attendance-summary th {
     background-color: #f1f1f1;
     font-weight: bold;
 }
 
-.attendance-summary tui-td {
+.attendance-summary td {
     color: #555;
 }
 
@@ -82,7 +99,7 @@
         font-size: 16px;
     }
 
-    .attendance-summary button[tuiAccordion] {
+    .attendance-summary .accordion-button {
         font-size: 14px;
     }
 }

@@ -6,11 +6,7 @@ import { ActivatedRoute } from '@angular/router';
 import { CommonModule, DatePipe } from '@angular/common';
 import { TuiTable } from '@taiga-ui/addon-table';
 import { TuiAccordion } from '@taiga-ui/experimental';
-
-interface MonthlyAttendance {
-  monthYear: string;
-  shifts: IWorkShift[];
-}
+import { MonthlyAttendance } from '../../../interfaces/MonthlyAttendance';
 
 @Component({
   selector: 'app-page-workers-attendance',
@@ -66,8 +62,9 @@ export class PageWorkersAttendanceComponent implements OnInit, OnDestroy {
     this.workShifts = workShifts;
     this.calculateAttendanceMetrics();
     this.groupShiftsByMonth();
+    console.log('Monthly Attendance Array:', this.monthlyAttendanceArray);
     this.loading = false;
-  }
+}
 
   private handleError(error: any): void {
     console.error('Error loading work shifts:', error);
@@ -88,7 +85,6 @@ export class PageWorkersAttendanceComponent implements OnInit, OnDestroy {
 
   private groupShiftsByMonth(): void {
     const monthlyAttendance = this.workShifts.reduce((acc, shift) => {
-      // Ensure the date is parsed correctly
       const date = new Date(shift.scheduledStartShift);
       const monthYear = date.toLocaleString('default', { month: 'long', year: 'numeric' });
       if (!acc[monthYear]) {
@@ -104,7 +100,10 @@ export class PageWorkersAttendanceComponent implements OnInit, OnDestroy {
     }));
   }
 
+
   get attendancePercentage(): number {
     return this.totalShifts > 0 ? (this.attendedShifts / this.totalShifts) * 100 : 0;
   }
+
+  protected readonly columns = ['scheduledStartShift', 'isCompleted'];
 }

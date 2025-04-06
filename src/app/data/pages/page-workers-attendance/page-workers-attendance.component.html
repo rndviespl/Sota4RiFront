@@ -12,23 +12,25 @@
             <p>Посещено смен: {{ attendedShifts }}</p>
             <p>Опозданий: {{ lateShifts }}</p>
             <p>Уходов раньше времени: {{ earlyLeaves }}</p>
-
             <tui-progress [value]="attendancePercentage"></tui-progress>
-
             <tui-accordion [closeOthers]="false">
                 <ng-container *ngFor="let month of monthlyAttendanceArray">
                     <button tuiAccordion>{{ month.monthYear }}</button>
                     <tui-expand>
-                        <tui-table [data]="month.shifts">
-                            <tui-th>Дата</tui-th>
-                            <tui-th>Статус</tui-th>
-                            <ng-container *ngFor="let shift of month.shifts">
-                                <tui-tr>
-                                    <tui-td>{{ shift.scheduledStartShift | date:'short' }}</tui-td>
-                                    <tui-td>{{ shift.isCompleted ? 'Посещено' : 'Не посещено' }}</tui-td>
-                                </tui-tr>
-                            </ng-container>
-                        </tui-table>
+                        <table  class="table">
+                            <thead>
+                                <tr >
+                                    <th >Дата</th>
+                                    <th >Статус</th>
+                                </tr>
+                            </thead>
+                            <tbody >
+                                <tr *ngFor="let shift of month.shifts" >
+                                    <td >{{ shift.scheduledStartShift | date:'short' }}</td>
+                                    <td >{{ shift.isCompleted ? 'Посещено' : 'Не посещено' }}</td>
+                                </tr>
+                            </tbody>
+                        </table>
                     </tui-expand>
                 </ng-container>
             </tui-accordion>
